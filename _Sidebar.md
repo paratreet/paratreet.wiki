@@ -5,3 +5,5 @@
 ### Users
 
 ### Developers
+
+[Code Structure](https://github.com/paratreet/paratreet/wiki/Code-Structure)
