@@ -6,6 +6,6 @@
 
 ### Developers
 
-[Code Structure](https://github.com/paratreet/paratreet/wiki/Code-Structure)
-
 [Outline](https://github.com/paratreet/paratreet/wiki/Outline)
+
+[TODOs](https://github.com/paratreet/paratreet/wiki/TODOs)
