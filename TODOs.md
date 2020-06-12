@@ -1,0 +1,19 @@
+## Short-term
+
+| **TODO** | **Assignee** |
+| :------- | :----------- |
+| Set up a correctness testing harness using a real-world input (500K-1M particles) | Jaemin |
+| Compare SMP vs. non-SMP cache performance | |
+| Implement SFC decomposition (to be used with octree) | |
+| Implement KD decomposition and tree construction | |
+| Compare batched resumes in ParaTreeT vs. callbacks in ChaNGa | |
+| GPU acceleration: start with offloading force interactions | |
+| Sequential execution optimization | Joseph |
+
+## Long-term
+
+| **TODO** | **Assignee** |
+| :------- | :----------- |
+| Design well-defined set of user APIs and improve code modularization | |
+| Two-point correlation using dual-tree walk (continue Joseph's implementation) | |
+| Integrate SMP cache into ChaNGa | |
