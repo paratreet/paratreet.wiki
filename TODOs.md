@@ -5,7 +5,7 @@
 | Set up a correctness testing harness using a real-world input (500K-1M particles) | Jaemin |
 | Compare SMP vs. non-SMP cache performance | |
 | Implement SFC decomposition (to be used with octree) | |
-| Implement KD decomposition and tree construction | |
+| Implement KD decomposition and tree construction | Justin |
 | Compare batched resumes in ParaTreeT vs. callbacks in ChaNGa | |
 | GPU acceleration: start with offloading force interactions | Jaemin |
 | Sequential execution optimization | Joseph |
