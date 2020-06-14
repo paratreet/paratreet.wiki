@@ -17,6 +17,7 @@
 
 | **TODO** | **Assignee** |
 | :------- | :----------- |
+| Multipole expansions | |
 | Design well-defined set of user APIs and improve code modularization | |
 | Two-point correlation using dual-tree walk (continue Joseph's implementation) | |
 | Integrate SMP cache into ChaNGa | |
