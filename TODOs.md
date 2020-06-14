@@ -7,10 +7,10 @@
 | Implement SFC decomposition (to be used with octree) | |
 | Implement KD decomposition and tree construction | |
 | Compare batched resumes in ParaTreeT vs. callbacks in ChaNGa | |
-| GPU acceleration: start with offloading force interactions | |
+| GPU acceleration: start with offloading force interactions | Jaemin |
 | Sequential execution optimization | Joseph |
-| Use varTRAM for MultiData | |
-| Set up GitHub CI | |
+| Use varTRAM for MultiData | Jaemin |
+| Set up GitHub CI | Jaemin |
 
 ## Long-term
 
