@@ -10,6 +10,7 @@
 | GPU acceleration: start with offloading force interactions | |
 | Sequential execution optimization | Joseph |
 | Use varTRAM for MultiData | |
+| Set up GitHub CI | |
 
 ## Long-term
 
