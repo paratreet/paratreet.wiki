@@ -10,7 +10,7 @@
 | Compare batched resumes in ParaTreeT vs. callbacks in ChaNGa | Joseph | |
 | GPU acceleration: start with offloading force interactions | Jaemin | |
 | Sequential execution optimization | Joseph | |
-| Use varTRAM for MultiData | Jaemin | |
+| Tune varTRAM Performance for MultiData | | |
 | Set up GitHub CI | Jaemin | Complete |
 
 ## Long-term
