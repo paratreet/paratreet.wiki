@@ -7,7 +7,7 @@
 | Implement SFC decomposition (to be used with octree) | | |
 | Identify assumptions that are broken by SFC | Justin / Jaemin / Ajay | |
 | Implement KD decomposition and tree construction | Justin | |
-| Compare batched resumes in ParaTreeT vs. callbacks in ChaNGa | | |
+| Compare batched resumes in ParaTreeT vs. callbacks in ChaNGa | Joseph | |
 | GPU acceleration: start with offloading force interactions | Jaemin | |
 | Sequential execution optimization | Joseph | |
 | Use varTRAM for MultiData | Jaemin | |
@@ -19,5 +19,5 @@
 | :------- | :----------- |
 | Multipole expansions | |
 | Design well-defined set of user APIs and improve code modularization | |
-| Two-point correlation using dual-tree walk (continue Joseph's implementation) | |
+| Two-point correlation using dual-tree walk | Joseph |
 | Integrate SMP cache into ChaNGa | |
