@@ -5,19 +5,19 @@
 | Set up a correctness testing harness using a real-world input (500K-1M particles) | Jaemin | In progress |
 | Compare SMP vs. non-SMP cache performance | Ajay | |
 | Implement SFC decomposition (to be used with octree) | | |
-| Identify assumptions that are broken by SFC | Justin / Jaemin / Ajay | |
+| Identify assumptions that are broken by SFC | Joseph | Complete |
 | Implement KD decomposition and tree construction | Justin | |
-| Compare batched resumes in ParaTreeT vs. callbacks in ChaNGa | Joseph | |
 | GPU acceleration: start with offloading force interactions | Jaemin | |
-| Sequential execution optimization | Joseph | |
+| Sequential execution optimization | Joseph | Complete |
 | Tune varTRAM Performance for MultiData | | |
 | Set up GitHub CI | Jaemin | Complete |
+| Multipole expansions | Tom |
+| Implement two trees with dual-tree traversal | | |
 
 ## Long-term
 
 | **TODO** | **Assignee** |
 | :------- | :----------- |
-| Multipole expansions | |
+| Interleave communication with computation using batched resumes, offloaded interactions, and local traversals | |
 | Design well-defined set of user APIs and improve code modularization | |
-| Two-point correlation using dual-tree walk | Joseph |
 | Integrate SMP cache into ChaNGa | |
