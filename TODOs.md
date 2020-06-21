@@ -22,4 +22,4 @@
 | Interleave communication with computation using batched resumes, offloaded interactions, and local traversals | |
 | Design well-defined set of user APIs and improve code modularization | |
 | Integrate SMP cache into ChaNGa | |
-| Demonstrate usefulness of load balancing | |
+| Demonstrate usefulness of Charm's load balancing | |
