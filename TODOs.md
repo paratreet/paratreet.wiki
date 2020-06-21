@@ -13,6 +13,7 @@
 | Set up GitHub CI | Jaemin | Complete |
 | Multipole expansions | Tom |
 | Implement two trees with dual-tree traversal | | |
+| Loop unroll GV::leaf() for vectorization| | |
 
 ## Long-term
 
