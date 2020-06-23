@@ -22,6 +22,8 @@
 
 - `perturb` assumes that the bounding box of the TP is the same as that of its local
   root
+- `requestNodes` uses the local root to look-up a node by key
+- `initCache` uses the local root to "connect" to the cache manager (also nulls the parent's copy of the local root)
 
 ## CacheManager
 - stores `local_tps` as a map of TP keys to TP root nodes
