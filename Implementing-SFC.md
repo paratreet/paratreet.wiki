@@ -21,7 +21,9 @@
   ```
 
 - `perturb` assumes that the bounding box of the TP is the same as that of its local
-  root (solution, generate the bounding box by sweeping through the particles)
+  root
+  - Use of the bounding box appears to be to decide whether particles in the TP or not.
+  - JS: I think this can be decided in SFC based on a particle's updated key? 
 - `requestNodes` uses the local root to look-up a node by key (solution, look up the node using another method)
 - `initCache` uses the local root to "connect" to the cache manager (also nulls the parent's copy of the local root)
 
