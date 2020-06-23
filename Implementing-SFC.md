@@ -21,8 +21,8 @@
   ```
 
 - `perturb` assumes that the bounding box of the TP is the same as that of its local
-  root
-- `requestNodes` uses the local root to look-up a node by key
+  root (solution, generate the bounding box by sweeping through the particles)
+- `requestNodes` uses the local root to look-up a node by key (solution, look up the node using another method)
 - `initCache` uses the local root to "connect" to the cache manager (also nulls the parent's copy of the local root)
 
 ## CacheManager
