@@ -1,16 +1,16 @@
 ## Short-term
 
-| **TODO** | **Assignee** | **Status** |
-| :------- | :----------- | :--------- |
-| Set up a correctness testing harness using a real-world input (500K-1M particles) | Jaemin | In progress |
-| Compare SMP vs. non-SMP cache performance | Ajay | |
-| Implement SFC decomposition (to be used with octree) | | |
-| Implement KD decomposition and tree construction | Justin | |
-| GPU acceleration: start with offloading force interactions | Jaemin | |
-| Tune varTRAM Performance for MultiData | | |
+| **TODO** | **Assignee** |
+| :------- | :----------- |
+| Set up a correctness testing harness using a real-world input (500K-1M particles) | Jaemin |
+| Compare SMP vs. non-SMP cache performance | Ajay |
+| Implement SFC decomposition (to be used with octree) | |
+| Implement KD decomposition and tree construction | Justin |
+| GPU acceleration: start with offloading force interactions | Jaemin |
+| Tune varTRAM Performance for MultiData | |
 | Multipole expansions | Tom |
-| Implement two trees with dual-tree traversal | | |
-| Loop unroll GV::leaf() for vectorization| | |
+| Implement two trees with dual-tree traversal | |
+| Loop unroll GV::leaf() for vectorization| |
 
 ## Long-term
 
