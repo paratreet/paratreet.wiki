@@ -2,7 +2,7 @@
 
 | **TODO** | **Assignee** |
 | :------- | :----------- |
-| Set up a correctness testing harness using a real-world input (500K-1M particles) | Jaemin |
+| Ensure correctness with accelerations from subsampled lambs benchmark | Jaemin |
 | Compare SMP vs. non-SMP cache performance | Ajay |
 | Implement SFC decomposition (to be used with octree) | |
 | Implement KD decomposition and tree construction | Justin |
@@ -27,3 +27,4 @@
 | Identify assumptions that are broken by SFC | Joseph |
 | Sequential execution optimization | Joseph |
 | Set up GitHub CI | Jaemin |
+| Set up a correctness testing harness using a real-world input | Jaemin |
