@@ -5,12 +5,9 @@
 | Set up a correctness testing harness using a real-world input (500K-1M particles) | Jaemin | In progress |
 | Compare SMP vs. non-SMP cache performance | Ajay | |
 | Implement SFC decomposition (to be used with octree) | | |
-| Identify assumptions that are broken by SFC | Joseph | Complete |
 | Implement KD decomposition and tree construction | Justin | |
 | GPU acceleration: start with offloading force interactions | Jaemin | |
-| Sequential execution optimization | Joseph | Complete |
 | Tune varTRAM Performance for MultiData | | |
-| Set up GitHub CI | Jaemin | Complete |
 | Multipole expansions | Tom |
 | Implement two trees with dual-tree traversal | | |
 | Loop unroll GV::leaf() for vectorization| | |
@@ -23,3 +20,10 @@
 | Design well-defined set of user APIs and improve code modularization | |
 | Integrate SMP cache into ChaNGa | |
 | Demonstrate usefulness of Charm's load balancing | |
+
+## Completed
+| **TODO** | **Assignee** |
+| :------- | :----------- |
+| Identify assumptions that are broken by SFC | Joseph |
+| Sequential execution optimization | Joseph |
+| Set up GitHub CI | Jaemin |
