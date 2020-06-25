@@ -3,6 +3,7 @@
 | **TODO** | **Assignee** |
 | :------- | :----------- |
 | Ensure correctness with accelerations from subsampled lambs benchmark | Jaemin |
+| Compare MPI layer performance with native layers (UCX on Frontera, PAMI on Summit) | |
 | Compare SMP vs. non-SMP cache performance | Ajay |
 | Implement SFC decomposition (to be used with octree) | |
 | Implement KD decomposition and tree construction | Justin |
@@ -10,7 +11,7 @@
 | Tune varTRAM Performance for MultiData | |
 | Multipole expansions | Tom |
 | Implement two trees with dual-tree traversal | |
-| Loop unroll GV::leaf() for vectorization| |
+| Loop unroll GV::leaf() for vectorization | |
 
 ## Long-term
 
