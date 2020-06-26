@@ -12,6 +12,7 @@
 | Multipole expansions | Tom |
 | Implement two trees with dual-tree traversal | |
 | Loop unroll GV::leaf() for vectorization | |
+| Revisit perturbation using treepiece forces like in Changa | |
 
 ## Long-term
 
