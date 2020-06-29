@@ -1,3 +1,5 @@
+## On the Matter of a Tree-piece's Local Root
+The _local root_ of a tree-piece (TP) is the smallest-depth leaf-ancestor that it does not share with another tree-piece. Therefore, while it may be true for OCT-OCT, everything that a tree-piece owns may not be under its local root. For example, nodes shared with other tree-pieces are not underneath a tree-piece's local root, which may arise when using OCT-SFC. 
 
 ## Implementing SFC Decomposition
 - implement `SfcDecomposition::findSplitters`
