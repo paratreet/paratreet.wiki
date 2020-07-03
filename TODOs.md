@@ -13,7 +13,8 @@
 | Implement two trees with dual-tree traversal | |
 | Loop unroll GV::leaf() for vectorization | |
 | Revisit perturbation using treepiece forces like in Changa | |
-| revamp between-traversal algorithm | |
+| Revamp between-traversal algorithm | |
+| Incorporate sampling in histogramming phase for decomposition (see [paper](https://arxiv.org/pdf/1803.01237.pdf)) | |
 
 ## Long-term
 
