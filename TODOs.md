@@ -7,7 +7,7 @@
 | Implement SFC decomposition (to be used with octree) | |
 | Implement KD decomposition and tree construction | Justin |
 | GPU acceleration: start with offloading force interactions | Jaemin |
-| Tune varTRAM Performance for MultiData | |
+| Get TRAM to work | |
 | Multipole expansions | Tom |
 | Implement two trees with dual-tree traversal | |
 | Loop unroll `GravityVisitor::leaf()` for vectorization | Joseph, Jaemin |
