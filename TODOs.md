@@ -4,7 +4,6 @@
 | :------- | :----------- |
 | Ensure correctness with accelerations from subsampled lambs benchmark | Jaemin |
 | Compare MPI layer performance with native layers (UCX on Frontera, PAMI on Summit) | |
-| Compare SMP vs. non-SMP cache performance | Ajay |
 | Implement SFC decomposition (to be used with octree) | |
 | Implement KD decomposition and tree construction | Justin |
 | GPU acceleration: start with offloading force interactions | Jaemin |
@@ -28,7 +27,7 @@
 ## Completed
 | **TODO** | **Assignee** |
 | :------- | :----------- |
-| Identify assumptions that are broken by SFC | Joseph |
+| Compare SMP vs. non-SMP cache performance | Ajay |
 | Sequential execution optimization | Joseph |
 | Set up GitHub CI | Jaemin |
 | Set up a correctness testing harness using a real-world input | Jaemin |
