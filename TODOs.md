@@ -2,7 +2,6 @@
 
 | **TODO** | **Assignee** |
 | :------- | :----------- |
-| Ensure correctness with accelerations from subsampled lambs benchmark | Jaemin |
 | Compare MPI layer performance with native layers (UCX on Frontera, PAMI on Summit) | |
 | Implement SFC decomposition (to be used with octree) | |
 | Implement KD decomposition and tree construction | Justin |
@@ -31,3 +30,4 @@
 | Sequential execution optimization | Joseph |
 | Set up GitHub CI | Jaemin |
 | Set up a correctness testing harness using a real-world input | Jaemin |
+| Ensure correctness with accelerations from subsampled lambs benchmark | Jaemin |
