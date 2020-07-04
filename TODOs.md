@@ -9,7 +9,7 @@
 | Get TRAM to work | |
 | Multipole expansions | Tom |
 | Implement two trees with dual-tree traversal | |
-| Loop unroll `GravityVisitor::leaf()` for vectorization | Joseph, Jaemin |
+| Loop unroll `GravityVisitor::leaf()` for vectorization | Jaemin |
 | Revisit perturbation using treepiece forces like in Changa | |
 | Revamp between-traversal algorithm | |
 | Incorporate sampling in histogramming phase for decomposition (see [paper](https://arxiv.org/pdf/1803.01237.pdf)) | |
