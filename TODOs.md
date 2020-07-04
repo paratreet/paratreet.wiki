@@ -3,7 +3,6 @@
 | **TODO** | **Assignee** |
 | :------- | :----------- |
 | Split TreePiece into Subtrees and Partition | Ajay |
-| Update interface to use open, node, and leaf | Jaemin |
 | Loop unroll GravityVisitor::addGravity | Jaemin |
 | Implement SFC decomposition | Justin |
 | Get TRAM to work | Jaemin |
@@ -33,3 +32,4 @@
 | Set up GitHub CI | Jaemin |
 | Set up a correctness testing harness using a real-world input | Jaemin |
 | Ensure correctness with accelerations from subsampled lambs benchmark | Jaemin |
+| Update interface to use open, node, and leaf | Jaemin |
