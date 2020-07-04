@@ -2,30 +2,31 @@
 
 | **TODO** | **Assignee** |
 | :------- | :----------- |
-| Compare MPI layer performance with native layers (UCX on Frontera, PAMI on Summit) | |
-| Implement SFC decomposition (to be used with octree) | |
-| Implement KD decomposition and tree construction | Justin |
-| GPU acceleration: start with offloading force interactions | Jaemin |
-| Get TRAM to work | |
-| Multipole expansions | Tom |
-| Implement two trees with dual-tree traversal | |
-| Loop unroll `GravityVisitor::leaf()` for vectorization | Jaemin |
-| Revisit perturbation using treepiece forces like in Changa | |
-| Revamp between-traversal algorithm | |
+| Split TreePiece into Subtrees and Partition | Ajay |
+| Update interface to use open, node, and leaf | Jaemin |
+| Loop unroll GravityVisitor::addGravity | Jaemin |
+| Implement SFC decomposition | Justin |
+| Get TRAM to work | Jaemin |
+| Beef up user code | Tom, Spencer |
+| Revamp between-iteration code | |
 | Incorporate sampling in histogramming phase for decomposition (see [paper](https://arxiv.org/pdf/1803.01237.pdf)) | |
 
-## Long-term
+## Long-term or Lower Priority
 
 | **TODO** | **Assignee** |
 | :------- | :----------- |
+| Implement KD decomposition and tree construction | Justin |
+| Dual-tree traversal using Subtrees-Partition concepts | |
 | Interleave communication with computation using batched resumes, offloaded interactions, and local traversals | |
 | Design well-defined set of user APIs and improve code modularization | |
 | Integrate SMP cache into ChaNGa | |
-| Demonstrate usefulness of Charm's load balancing | |
+| Demonstrate the use of Charm's load balancing | |
 
 ## Completed
 | **TODO** | **Assignee** |
 | :------- | :----------- |
+| GPU acceleration: start with offloading force interactions | Jaemin |
+| Compare MPI layer performance with native layers (UCX on Frontera, PAMI on Summit) | |
 | Compare SMP vs. non-SMP cache performance | Ajay |
 | Sequential execution optimization | Joseph |
 | Set up GitHub CI | Jaemin |
