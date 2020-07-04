@@ -23,11 +23,11 @@
 | Integrate SMP cache into ChaNGa | |
 | Demonstrate the use of Charm's load balancing | |
 | GPU acceleration | Jaemin |
+| Compare MPI layer performance with native layers (UCX on Frontera, PAMI on Summit) | |
 
 ## Completed
 | **TODO** | **Assignee** |
 | :------- | :----------- |
-| Compare MPI layer performance with native layers (UCX on Frontera, PAMI on Summit) | |
 | Compare SMP vs. non-SMP cache performance | Ajay |
 | Sequential execution optimization | Joseph |
 | Set up GitHub CI | Jaemin |
