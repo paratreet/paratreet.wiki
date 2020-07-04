@@ -22,11 +22,11 @@
 | Design well-defined set of user APIs and improve code modularization | |
 | Integrate SMP cache into ChaNGa | |
 | Demonstrate the use of Charm's load balancing | |
+| GPU acceleration | Jaemin |
 
 ## Completed
 | **TODO** | **Assignee** |
 | :------- | :----------- |
-| GPU acceleration: start with offloading force interactions | Jaemin |
 | Compare MPI layer performance with native layers (UCX on Frontera, PAMI on Summit) | |
 | Compare SMP vs. non-SMP cache performance | Ajay |
 | Sequential execution optimization | Joseph |
