@@ -7,7 +7,6 @@
 | Implement SFC decomposition | Justin |
 | Get TRAM to work | Jaemin |
 | Beef up user code | Tom, Spencer |
-| Transpose loops in traverse() | |
 | Revamp between-iteration code | |
 | Incorporate sampling in histogramming phase for decomposition (see [paper](https://arxiv.org/pdf/1803.01237.pdf)) | |
 
@@ -33,3 +32,4 @@
 | Set up a correctness testing harness using a real-world input | Jaemin |
 | Ensure correctness with accelerations from subsampled lambs benchmark | Jaemin |
 | Update interface to use open, node, and leaf | Jaemin |
+| Transpose loops in traverse() | Joseph |
