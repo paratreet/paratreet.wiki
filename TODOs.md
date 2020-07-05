@@ -16,7 +16,7 @@
 | :------- | :----------- |
 | Implement KD decomposition and tree construction | Justin |
 | Dual-tree traversal using Subtrees-Partition concepts | |
-| Interleave communication with computation using batched resumes, offloaded interactions, and local traversals | |
+| Interleave communication with computation better | |
 | Design well-defined set of user APIs and improve code modularization | |
 | Integrate SMP cache into ChaNGa | |
 | Demonstrate the use of Charm's load balancing | |
