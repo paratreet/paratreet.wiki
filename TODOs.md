@@ -4,7 +4,7 @@
 | :------- | :----------- |
 | Split TreePiece into Subtrees and Partition | Ajay |
 | Loop unroll GravityVisitor::addGravity | Jaemin |
-| Implement SFC decomposition | Justin |
+| Implement SFC decomposition | ~~Justin~~ Ajay |
 | Get TRAM to work | Jaemin |
 | Beef up user code | Tom, Spencer |
 | Revamp between-iteration code | |
@@ -14,10 +14,10 @@
 
 | **TODO** | **Assignee** |
 | :------- | :----------- |
-| Implement KD decomposition and tree construction | Justin |
+| Implement KD decomposition and tree construction | ~~Justin~~ |
 | Dual-tree traversal using Subtrees-Partition concepts | |
 | Interleave communication with computation better | |
-| Design well-defined set of user APIs and improve code modularization | |
+| Design well-defined set of user APIs and improve code modularization | Justin |
 | Integrate SMP cache into ChaNGa | |
 | Demonstrate the use of Charm's load balancing | |
 | GPU acceleration | Jaemin |
