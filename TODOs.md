@@ -2,24 +2,24 @@
 
 | **TODO** | **Assignee** |
 | :------- | :----------- |
-| Split TreePiece into Subtrees and Partition | Ajay |
-| Loop unroll GravityVisitor::addGravity | Jaemin |
-| Implement SFC decomposition | ~~Justin~~ Ajay |
+| Merge Ajay's work on SFC | |
+| Merge Jaemin's loop-unrolled GravityVisitor | |
+| Fix and merge KD tree build | |
 | Get TRAM to work | Jaemin |
-| Beef up user code | Tom, Spencer |
-| Revamp between-iteration code | |
+| Finish Gravity comparisons | Spencer |
+| Finish K Nearest Neighbors | Spencer |
+| Revamp between-iteration code | Simeng |
 | Incorporate sampling in histogramming phase for decomposition (see [paper](https://arxiv.org/pdf/1803.01237.pdf)) | |
 
 ## Long-term or Lower Priority
 
 | **TODO** | **Assignee** |
 | :------- | :----------- |
-| Implement KD decomposition and tree construction | ~~Justin~~ |
+| Implement KD decomposition and tree construction | |
 | Dual-tree traversal using Subtrees-Partition concepts | |
 | Interleave communication with computation better | |
-| Design well-defined set of user APIs and improve code modularization | Justin |
 | Integrate SMP cache into ChaNGa | |
-| Demonstrate the use of Charm's load balancing | |
+| Write SFC prefix-based load balancer | Simeng |
 | GPU acceleration | Jaemin |
 | Compare MPI layer performance with native layers (UCX on Frontera, PAMI on Summit) | |
 
@@ -33,3 +33,7 @@
 | Ensure correctness with accelerations from subsampled lambs benchmark | Jaemin |
 | Update interface to use open, node, and leaf | Jaemin |
 | Transpose loops in traverse() | Joseph |
+| Split TreePiece into Subtrees and Partition | Ajay |
+| Implement SFC decomposition | Ajay |
+| Loop unroll GravityVisitor::addGravity | Jaemin |
+| Design well-defined set of user APIs and improve code modularization | Justin |
