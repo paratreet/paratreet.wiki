@@ -2,12 +2,8 @@
 
 | **TODO** | **Assignee** |
 | :------- | :----------- |
-| Merge Ajay's work on SFC | |
 | Merge Jaemin's loop-unrolled GravityVisitor | |
-| Fix and merge KD tree build | |
 | Get TRAM to work | Jaemin |
-| Finish Gravity comparisons | Spencer |
-| Finish K Nearest Neighbors | Spencer |
 | Revamp between-iteration code | Simeng |
 | Incorporate sampling in histogramming phase for decomposition (see [paper](https://arxiv.org/pdf/1803.01237.pdf)) | |
 
@@ -37,3 +33,5 @@
 | Implement SFC decomposition | Ajay |
 | Loop unroll GravityVisitor::addGravity | Jaemin |
 | Design well-defined set of user APIs and improve code modularization | Justin |
+| Finish Gravity comparisons | Spencer |
+| Finish K Nearest Neighbors | Spencer |
