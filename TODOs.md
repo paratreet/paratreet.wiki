@@ -2,16 +2,16 @@
 
 | **TODO** | **Assignee** |
 | :------- | :----------- |
-| Merge Jaemin's loop-unrolled GravityVisitor | |
+| Finish full SPH impl | Joseph |
+| Get load balancing working | Simeng |
 | Get TRAM to work | Jaemin |
-| Revamp between-iteration code | Simeng |
+| Merge Jaemin's loop-unrolled GravityVisitor | |
 | Incorporate sampling in histogramming phase for decomposition (see [paper](https://arxiv.org/pdf/1803.01237.pdf)) | |
 
 ## Long-term or Lower Priority
 
 | **TODO** | **Assignee** |
 | :------- | :----------- |
-| Implement KD decomposition and tree construction | |
 | Dual-tree traversal using Subtrees-Partition concepts | |
 | Interleave communication with computation better | |
 | Integrate SMP cache into ChaNGa | |
@@ -35,3 +35,5 @@
 | Design well-defined set of user APIs and improve code modularization | Justin |
 | Finish Gravity comparisons | Spencer |
 | Finish K Nearest Neighbors | Spencer |
+| Revamp between-iteration code | Simeng |
+| Implement KD decomposition and tree construction | |
