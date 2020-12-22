@@ -6,6 +6,7 @@
 | Get load balancing working | Simeng |
 | Get TRAM to work | Jaemin |
 | Merge Jaemin's loop-unrolled GravityVisitor | |
+| Change KD and SFC decomposition to be parallel | |
 | Incorporate sampling in histogramming phase for decomposition (see [paper](https://arxiv.org/pdf/1803.01237.pdf)) | |
 
 ## Long-term or Lower Priority
