@@ -32,7 +32,7 @@
 | Finish Gravity comparisons | Spencer |
 | Finish K Nearest Neighbors | Spencer |
 | Revamp between-iteration code | Simeng |
-| Implement KD decomposition and tree construction | |
+| Implement KD decomposition and tree construction | Joseph |
 | Finish full SPH impl | Joseph |
 | Get load balancing working | Simeng |
 | Get TRAM to work | Justin |
