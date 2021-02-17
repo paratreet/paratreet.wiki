@@ -2,21 +2,16 @@
 
 | **TODO** | **Assignee** |
 | :------- | :----------- |
-| Finish full SPH impl | Joseph |
-| Get load balancing working | Simeng |
-| Get TRAM to work | Jaemin |
 | Merge Jaemin's loop-unrolled GravityVisitor | |
-| Change KD and SFC decomposition to be parallel | |
-| Incorporate sampling in histogramming phase for decomposition (see [paper](https://arxiv.org/pdf/1803.01237.pdf)) | |
+| Write SFC prefix-based load balancer | Simeng |
 
 ## Long-term or Lower Priority
 
 | **TODO** | **Assignee** |
 | :------- | :----------- |
-| Dual-tree traversal using Subtrees-Partition concepts | |
-| Interleave communication with computation better | |
-| Integrate SMP cache into ChaNGa | |
-| Write SFC prefix-based load balancer | Simeng |
+| Dual-tree traversal | |
+| Integrate SMP cache into ChaNGa - abandoned | |
+
 | GPU acceleration | Jaemin |
 | Compare MPI layer performance with native layers (UCX on Frontera, PAMI on Summit) | |
 
@@ -38,3 +33,8 @@
 | Finish K Nearest Neighbors | Spencer |
 | Revamp between-iteration code | Simeng |
 | Implement KD decomposition and tree construction | |
+| Finish full SPH impl | Joseph |
+| Get load balancing working | Simeng |
+| Get TRAM to work | Justin |
+| Change KD and SFC decomposition to be parallel | Joseph |
+| Incorporate sampling in histogramming phase for decomposition (see [paper](https://arxiv.org/pdf/1803.01237.pdf)) | Joseph |
