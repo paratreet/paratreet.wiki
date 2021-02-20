@@ -1,3 +1,7 @@
+## Known areas of performance improvement
+* Inlining getChild and exchangeChild() using CRTP or something else
+* Switching to a process-level or cpu-level splitting process for KD Decompositions
+
 ## Short-term
 
 | **TODO** | **Assignee** |
@@ -11,7 +15,6 @@
 | :------- | :----------- |
 | Dual-tree traversal | |
 | Integrate SMP cache into ChaNGa - abandoned | |
-
 | GPU acceleration | Jaemin |
 | Compare MPI layer performance with native layers (UCX on Frontera, PAMI on Summit) | |
 
