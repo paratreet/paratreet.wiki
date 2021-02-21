@@ -1,6 +1,8 @@
 ## Known areas of performance improvement
-* Inlining getChild and exchangeChild() using CRTP or something else
-* Switching to a process-level or cpu-level splitting process for KD Decompositions
+* Inline getChild and exchangeChild() using CRTP or something else
+* Switch to a process-level or cpu-level splitting process for KD Decompositions
+* Explore locking partitions-subtrees together when decomposition type is the same
+* Put partitions-subtrees decomposition phases in parallel to each other
 
 ## Short-term
 
