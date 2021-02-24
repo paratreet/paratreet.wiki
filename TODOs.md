@@ -15,6 +15,7 @@
 
 | **TODO** | **Assignee** |
 | :------- | :----------- |
+| Remove dependence on CentroidData in src | |
 | Dual-tree traversal | |
 | Integrate SMP cache into ChaNGa - abandoned | |
 | GPU acceleration | Jaemin |
