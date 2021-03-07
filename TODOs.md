@@ -4,6 +4,7 @@
 * Explore locking partitions-subtrees together when decomposition type is the same
 * Put partitions-subtrees decomposition phases in parallel to each other
 * Apply loop transposition to up and down traversals
+* Use polymorphism to get rid of children array for leaf nodes
 
 ## Short-term
 
