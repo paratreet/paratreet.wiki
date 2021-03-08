@@ -18,7 +18,7 @@
 | **TODO** | **Assignee** |
 | :------- | :----------- |
 | Remove dependence on CentroidData in src | |
-| Dual-tree traversal | |
+| Allow support for two trees for correlation functions | |
 | Integrate SMP cache into ChaNGa - abandoned | |
 | GPU acceleration | Jaemin |
 | Compare MPI layer performance with native layers (UCX on Frontera, PAMI on Summit) | |
