@@ -17,6 +17,12 @@ You may need to increase `blockAllocRatio` and `blockThreshold` in `src/arch/ver
 make -j16
 ```
 
+### Job Management
+* Submission: `sbatch paratreet.sh`
+* Check status: `squeue -u [Username]`
+* Allocation status: `projects`
+* Cancel: `scancel [Job ID]`
+
 ### ChaNGa Batch Script
 ```
 #!/bin/bash
