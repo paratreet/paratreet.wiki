@@ -28,6 +28,7 @@ make -j16
 #!/bin/bash
 #SBATCH -N 2
 #SBATCH -p RM
+#SBATCH -A mca94p018p
 #SBATCH -t 01:00:00
 #SBATCH --ntasks-per-node=8
 #SBATCH --cpus-per-task=16
@@ -45,7 +46,7 @@ date
 # srun was used with the UCX build of Charm++
 #srun --mpi=pmi2 ./ChaNGa $PROJECT/changa/dwf1.6144.param ++ppn 15 +pemap L1-15,17-31,33-47,49-63,65-79,81-95,97-111,113-127 +commap L0,16,32,48,64,80,96,112
 
-./charmrun ++mpiexec +p$pe_count ./ChaNGa $PROJECT/changa/dwf1.6144.param ++ppn 15 +pemap L1-15,17-31,33-47,49-63,65-79,81-95,97-111,113-127 +commap L0,16,32,48,64,80,96,112 +IBVBlockAllocRatio 2048 +IBVBlockThreshold 11
+./charmrun ++mpiexec +p$pe_count ./ChaNGa $PROJECT/changa/dwf1.6144.param -p 16384 ++ppn 15 +pemap L1-15,17-31,33-47,49-63,65-79,81-95,97-111,113-127 +commap L0,16,32,48,64,80,96,112 +IBVBlockAllocRatio 2048 +IBVBlockThreshold 11
 
 date
 ```
@@ -55,6 +56,7 @@ date
 #!/bin/bash
 #SBATCH -N 2
 #SBATCH -p RM
+#SBATCH -A mca94p018p
 #SBATCH -t 01:00:00
 #SBATCH --ntasks-per-node=8
 #SBATCH --cpus-per-task=16
