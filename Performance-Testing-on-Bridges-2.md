@@ -23,6 +23,30 @@ make -j16
 * Allocation status: `projects`
 * Cancel: `scancel [Job ID]`
 
+### Param File
+```
+#
+# dwf1.6144 test run
+#
+dLambda = .7
+dOmega0 = .3
+dHubble0 = 2.894405
+nSteps = 10
+# Tiny step to force single stepping
+dDelta = .01e-3
+dEta = .2
+dTheta = .7
+bComove = 1
+bPeriodic = 1
+nReplicas = 1
+dPeriod = 1.0
+achInFile = /ocean/projects/asc050015p/jchoi157/changa/dwf1.6144.01472
+achOutName = /ocean/projects/asc050015p/jchoi157/changa/dwf1.6144.bench
+iLogInterval = 1
+bStandard = 1
+bDoDensity = 0
+```
+
 ### ChaNGa Batch Script
 ```
 #!/bin/bash
