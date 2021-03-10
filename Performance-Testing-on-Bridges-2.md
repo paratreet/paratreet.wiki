@@ -23,7 +23,7 @@ make -j16
 * Allocation status: `projects`
 * Cancel: `scancel [Job ID]`
 
-### Param File
+### ChaNGa Param File
 ```
 #
 # dwf1.6144 test run
