@@ -1,0 +1,69 @@
+### Modules
+
+```
+module load gcc
+module load mvapich2/2.3.5-gcc8.3.1
+```
+
+### Charm++ IB verbs Build
+```
+./build ChaNGa verbs-linux-x86_64 smp -j --with-production
+```
+You may need to increase `blockAllocRatio` and `blockThreshold` in `src/arch/verbs/machine-ibverbs.C`, such as `blockAllocRatio = 1024` and `blockThreshold = 11`. Once this PR (https://github.com/UIUC-PPL/charm/pull/3304) gets merged, you can supply these parameters at runtime using `+IBVBlockAllocRatio` and `+IBVBlockThreshold`.
+
+### ChaNGa Build
+```
+./configure --enable-interlist=0 --disable-hexadecapole
+make -j16
+```
+
+### ChaNGa Batch Script
+```
+#!/bin/bash
+#SBATCH -N 2
+#SBATCH -p RM
+#SBATCH -t 01:00:00
+#SBATCH --ntasks-per-node=8
+#SBATCH --cpus-per-task=16
+#SBATCH -o %x-%j.out
+#SBATCH -J changa-verbs-n2
+
+set -x
+
+cd $HOME/changa
+
+pe_count=$(($SLURM_JOB_NUM_NODES * 120))
+
+date
+
+# srun was used with the UCX build of Charm++
+#srun --mpi=pmi2 ./ChaNGa $PROJECT/changa/dwf1.6144.param ++ppn 15 +pemap L1-15,17-31,33-47,49-63,65-79,81-95,97-111,113-127 +commap L0,16,32,48,64,80,96,112
+
+./charmrun ++mpiexec +p$pe_count ./ChaNGa $PROJECT/changa/dwf1.6144.param ++ppn 15 +pemap L1-15,17-31,33-47,49-63,65-79,81-95,97-111,113-127 +commap L0,16,32,48,64,80,96,112 +IBVBlockAllocRatio 2048 +IBVBlockThreshold 11
+
+date
+```
+
+### ParaTreeT Batch Script
+```
+#!/bin/bash
+#SBATCH -N 2
+#SBATCH -p RM
+#SBATCH -t 01:00:00
+#SBATCH --ntasks-per-node=8
+#SBATCH --cpus-per-task=16
+#SBATCH -o %x-%j.out
+#SBATCH -J paratreet-verbs-n2
+
+set -x
+
+cd $HOME/paratreet/examples/simple
+
+pe_count=$(($SLURM_JOB_NUM_NODES * 120))
+
+date
+
+./charmrun ++mpiexec +p$pe_count ./Gravity -f $PROJECT/changa/dwf1.6144.01472 -i 10 -t bin -d sfc -a ++ppn 15 +pemap L1-15,17-31,33-47,49-63,65-79,81-95,97-111,113-127 +commap L0,16,32,48,64,80,96,112 +IBVBlockAllocRatio 1024 +IBVBlockThreshold 11
+
+date
+```
