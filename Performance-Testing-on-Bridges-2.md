@@ -17,6 +17,16 @@ You may need to increase `blockAllocRatio` and `blockThreshold` in `src/arch/ver
 make -j16
 ```
 
+### ParaTreeT Modifications
+* To match timestep size with ChaNGa, have the `getTimeStep` function just return the same value as ChaNGa's `dDelta` (specified in param file), e.g.
+```
+Real getTimeStep(...) { return .01e-3; }
+```
+
+### Validating Interaction Counts
+* ParaTreeT: Use `-DCOUNT_INTERACTIONS=1` in `Makefile`
+* ChaNGa: After configure, add `-DCHANGA_REFACTOR_PRINT_INTERACTIONS` to `defines` in `Makefile`
+
 ### Job Management
 * Submission: `sbatch paratreet.sh`
 * Check status: `squeue -u [Username]`
