@@ -109,3 +109,32 @@ date
 
 date
 ```
+
+### Problem with 16+ nodes
+Warning: `srun: Warning: can't honor --ntasks-per-node set to 8 which doesn't match the requested tasks 16 with the number of requested nodes 16. Ignoring --ntasks-per-node.`
+
+Test script with hello example:
+```
+#!/bin/bash
+#SBATCH -N 16
+#SBATCH -p RM
+#SBATCH -A mca94p018p
+#SBATCH -t 00:10:00
+#SBATCH --ntasks-per-node=8
+#SBATCH --cpus-per-task=16
+#SBATCH -o %x-%j.out
+#SBATCH -J hello-verbs-n16
+
+set -x
+
+cd $HOME/charm/examples/charm++/hello/1darray
+
+pe_count=$(($SLURM_JOB_NUM_NODES * 120))
+
+#srun --mpi=pmi2 ./hello 128 ++ppn 15 +pemap L1-15,17-31,33-47,49-63,65-79,81-95,97-111,113-127 +commap L0,16,32,48,64,80,96,112
+./charmrun ++mpiexec-no-n ++remote-shell 'mpiexec -verbose' +p$pe_count ./hello 64 ++ppn 15 +pemap L1-15,17-31,33-47,49-63,65-79,81-95,97-111,113-127 +commap L0,16,32,48,64,80,96,112
+```
+
+What srun (invoked by charmrun) seems to be doing:<br/>
+` [mpiexec@r116.ib.bridges2.psc.edu] Launch arguments: /usr/bin/srun -N 16 -n 16 --input none /opt/packages/mvapich2-2.3.5/gcc-8.3.1/bin/hydra_pmi_proxy --control-port r116:34509 --debug --rmk slurm --launcher slurm --demux poll --pgid 0 --retries 10 --usize -2 --proxy-id -1`<br/><br/>
+Raw output can be found [here](files/hello-verbs-n16-422244.txt)
