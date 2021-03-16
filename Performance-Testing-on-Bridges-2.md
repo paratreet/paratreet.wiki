@@ -1,5 +1,6 @@
 ### Modules
-Probably best if you put these in your **.bashrc**!
+You need to ensure that these are loaded before submitting a job (or put it in your job script).<br/>
+Probably best if you put these in your **.bashrc**.
 ```
 module load gcc
 module load mvapich2/2.3.5-gcc8.3.1
