@@ -111,7 +111,8 @@ date
 ```
 
 ### Problem with 16+ nodes
-Warning: `srun: Warning: can't honor --ntasks-per-node set to 8 which doesn't match the requested tasks 16 with the number of requested nodes 16. Ignoring --ntasks-per-node.`
+Warning: `srun: Warning: can't honor --ntasks-per-node set to 8 which doesn't match the requested tasks 16 with the number of requested nodes 16. Ignoring --ntasks-per-node.`<br/>
+Seems to cause a crash with ChaNGa.
 
 Test script with hello example:
 ```
