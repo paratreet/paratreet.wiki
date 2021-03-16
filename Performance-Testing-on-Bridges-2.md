@@ -1,5 +1,5 @@
 ### Modules
-
+**Probably best if you put these in your .bashrc!**
 ```
 module load gcc
 module load mvapich2/2.3.5-gcc8.3.1
