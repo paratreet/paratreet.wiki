@@ -6,7 +6,12 @@ module load cmake
 
 ### Charm++ PAMILRTS Build
 ```
-./build ChaNGa pamilrts-linux-ppc64le smp -j --with-production
+./build ChaNGa pamilrts-linux-ppc64le smp -j16 --with-production
+```
+### Charm++ UCX Build
+You need to install PMIx (v3.1.5 or later) and UCX (v1.9.0 or later) in separate folders and pass them to the Charm++ build command.
+```
+./build ChaNGa ucx-linux-ppc64le smp openpmix -j16 --with-production --basedir=$HOME/work/pmix-3.1.5/install --basedir=$HOME/work/ucx/install
 ```
 
 ### ChaNGa Build
