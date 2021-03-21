@@ -61,14 +61,15 @@ bDoDensity = 0
 2 processes per node with hyperthreading (SMT-4) seems to work best
 ```
 #!/bin/bash
-#BSUB -W 0:30
-#BSUB -nnodes 32
+#BSUB -W 2:00
+#BSUB -nnodes 1
 #BSUB -P csc357
-#BSUB -J changa-ucx-hyp-r2-n32
-#BSUB -o changa-ucx-hyp-r2-n32.%J
-#BSUB -N
+#BSUB -J changa-ucx-smt1-n1
+#BSUB -o changa-ucx-smt1-n1.%J
+#BSUB -alloc_flags "smt1"
+##BSUB -N
 
-n_nodes=32
+n_nodes=1
 n_procs=$(($n_nodes * 2))
 
 set -x
@@ -77,13 +78,14 @@ export LD_LIBRARY_PATH=$HOME/work/ucx/install/lib:$HOME/work/pmix-3.1.5/install/
 
 date
 
-# With hyperthreading
-#jsrun -n6 -a1 -c7 -K3 -r6 ./ChaNGa -p 16384 /gpfs/alpine/proj-shared/csc357/changa/dwf1.6144.param +ppn 24 +pemap L4-27,32-55,60-83,92-115,120-143,148-171 +commap L0,28,56,88,116,144
-jsrun -n$n_procs -a1 -c21 -K1 -r2 ./ChaNGa -p 16384 /gpfs/alpine/proj-shared/csc357/changa/dwf1.6144.param +ppn 80 +pemap L4-83,92-171 +commap L0,88
+# SMT-1
+jsrun -n$n_procs -a1 -c21 -K1 -r2 ./ChaNGa -p 16384 /gpfs/alpine/proj-shared/csc357/changa/dwf1.6144.param +ppn 20 +pemap L1-20 +commap L0
 
-# Without hyperthreading
-#jsrun -n6 -a1 -c7 -K3 -r6 ./ChaNGa -p 16384 /gpfs/alpine/proj-shared/csc357/changa/dwf1.6144.param +ppn 6 +pemap L4-27:4,32-55:4,60-83:4,92-115:4,120-143:4,148-171:4 +commap L0,28,56,88,116,144
-#jsrun -n2 -a1 -c21 -K1 -r2 ./ChaNGa -p 16384 /gpfs/alpine/proj-shared/csc357/changa/dwf1.6144.param +ppn 20 +pemap L4-83:4,92-171:4 +commap L0,88
+# SMT-2
+jsrun -n$n_procs -a1 -c21 -K1 -r2 ./ChaNGa -p 16384 /gpfs/alpine/proj-shared/csc357/changa/dwf1.6144.param +ppn 40 +pemap L2-41 +commap L0
+
+# SMT-4
+jsrun -n$n_procs -a1 -c21 -K1 -r2 ./ChaNGa -p 16384 /gpfs/alpine/proj-shared/csc357/changa/dwf1.6144.param +ppn 80 +pemap L4-83 +commap L0
 
 date
 ```
@@ -92,14 +94,15 @@ date
 2 processes per node with hyperthreading (SMT-4) seems to work best
 ```
 #!/bin/bash
-#BSUB -W 0:30
-#BSUB -nnodes 32
+#BSUB -W 2:00
+#BSUB -nnodes 1
 #BSUB -P csc357
-#BSUB -J paratreet-ucx-hyp-r2-n32
-#BSUB -o paratreet-ucx-hyp-r2-n32.%J
-#BSUB -N
+#BSUB -J paratreet-ucx-smt1-n1
+#BSUB -o paratreet-ucx-smt1-n1.%J
+#BSUB -alloc_flags "smt1"
+##BSUB -N
 
-n_nodes=32
+n_nodes=1
 n_procs=$(($n_nodes * 2))
 
 set -x
@@ -108,13 +111,14 @@ export LD_LIBRARY_PATH=$HOME/work/ucx/install/lib:$HOME/work/pmix-3.1.5/install/
 
 date
 
-# With hyperthreading
-#jsrun -n6 -a1 -c7 -K3 -r6 ./Gravity -f /gpfs/alpine/proj-shared/csc357/changa/dwf1.6144.01472 -i 10 -t bin -d sfc -a +ppn 24 +pemap L4-27,32-55,60-83,92-115,120-143,148-171 +commap L0,28,56,88,116,144
-jsrun -n$n_procs -a1 -c21 -K1 -r2 ./Gravity -f /gpfs/alpine/proj-shared/csc357/changa/dwf1.6144.01472 -i 10 -t bin -d sfc -a +ppn 80 +pemap L4-83,92-171 +commap L0,88
+# SMT-1
+jsrun -n$n_procs -a1 -c21 -K1 -r2 ./Gravity -f /gpfs/alpine/proj-shared/csc357/changa/dwf1.6144.01472 -i 10 -t bin -d sfc -a +ppn 20 +pemap L1-20 +commap L0
 
-# Without hyperthreading
-#jsrun -n6 -a1 -c7 -K3 -r6 ./Gravity -f /gpfs/alpine/proj-shared/csc357/changa/dwf1.6144.01472 -i 10 -t bin -d sfc -a +ppn 6 +pemap L4-27:4,32-55:4,60-83:4,92-115:4,120-143:4,148-171:4 +commap L0,28,56,88,116,144
-#jsrun -n2 -a1 -c21 -K1 -r2 ./Gravity -f /gpfs/alpine/proj-shared/csc357/changa/dwf1.6144.01472 -i 10 -t bin -d sfc -a +ppn 20 +pemap L4-83:4,92-171:4 +commap L0,88
+# SMT-2
+jsrun -n$n_procs -a1 -c21 -K1 -r2 ./Gravity -f /gpfs/alpine/proj-shared/csc357/changa/dwf1.6144.01472 -i 10 -t bin -d sfc -a +ppn 40 +pemap L2-41 +commap L0
+
+# SMT-4
+jsrun -n$n_procs -a1 -c21 -K1 -r2 ./Gravity -f /gpfs/alpine/proj-shared/csc357/changa/dwf1.6144.01472 -i 10 -t bin -d sfc -a +ppn 20 +pemap L4-83 +commap L0
 
 date
 ```
