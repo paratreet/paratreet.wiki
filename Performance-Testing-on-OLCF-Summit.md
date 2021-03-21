@@ -118,7 +118,7 @@ jsrun -n$n_procs -a1 -c21 -K1 -r2 ./Gravity -f /gpfs/alpine/proj-shared/csc357/c
 jsrun -n$n_procs -a1 -c21 -K1 -r2 ./Gravity -f /gpfs/alpine/proj-shared/csc357/changa/dwf1.6144.01472 -i 10 -t bin -d sfc -a +ppn 40 +pemap L2-41 +commap L0
 
 # SMT-4
-jsrun -n$n_procs -a1 -c21 -K1 -r2 ./Gravity -f /gpfs/alpine/proj-shared/csc357/changa/dwf1.6144.01472 -i 10 -t bin -d sfc -a +ppn 20 +pemap L4-83 +commap L0
+jsrun -n$n_procs -a1 -c21 -K1 -r2 ./Gravity -f /gpfs/alpine/proj-shared/csc357/changa/dwf1.6144.01472 -i 10 -t bin -d sfc -a +ppn 80 +pemap L4-83 +commap L0
 
 date
 ```
