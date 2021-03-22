@@ -58,15 +58,15 @@ bDoDensity = 0
 ```
 
 ### ChaNGa Batch Script
-2 processes per node with hyperthreading (SMT-4) seems to work best
+2 processes per node with SMT-2 seems to work best
 ```
 #!/bin/bash
 #BSUB -W 0:20
 #BSUB -nnodes 16
 #BSUB -P csc357
-#BSUB -J changa-ucx-smt1-n16
-#BSUB -o changa-ucx-smt1-n16.%J
-#BSUB -alloc_flags "smt1"
+#BSUB -J changa-ucx-smt2-n16
+#BSUB -o changa-ucx-smt2-n16.%J
+#BSUB -alloc_flags "smt2"
 ##BSUB -N
 
 n_nodes=16
@@ -85,15 +85,15 @@ date
 ```
 
 ### ParaTreeT Batch Script
-2 processes per node with hyperthreading (SMT-4) seems to work best
+2 processes per node with SMT-2 seems to work best
 ```
 #!/bin/bash
 #BSUB -W 0:20
 #BSUB -nnodes 16
 #BSUB -P csc357
-#BSUB -J paratreet-ucx-smt1-n16
-#BSUB -o paratreet-ucx-smt1-n16.%J
-#BSUB -alloc_flags "smt1"
+#BSUB -J paratreet-ucx-smt2-n16
+#BSUB -o paratreet-ucx-smt2-n16.%J
+#BSUB -alloc_flags "smt2"
 ##BSUB -N
 
 n_nodes=1
