@@ -61,15 +61,15 @@ bDoDensity = 0
 2 processes per node with hyperthreading (SMT-4) seems to work best
 ```
 #!/bin/bash
-#BSUB -W 2:00
-#BSUB -nnodes 1
+#BSUB -W 0:20
+#BSUB -nnodes 16
 #BSUB -P csc357
-#BSUB -J changa-ucx-smt1-n1
-#BSUB -o changa-ucx-smt1-n1.%J
+#BSUB -J changa-ucx-smt1-n16
+#BSUB -o changa-ucx-smt1-n16.%J
 #BSUB -alloc_flags "smt1"
 ##BSUB -N
 
-n_nodes=1
+n_nodes=16
 n_procs=$(($n_nodes * 2))
 
 set -x
@@ -78,14 +78,8 @@ export LD_LIBRARY_PATH=$HOME/work/ucx/install/lib:$HOME/work/pmix-3.1.5/install/
 
 date
 
-# SMT-1
-jsrun -n$n_procs -a1 -c21 -K1 -r2 ./ChaNGa -p 16384 /gpfs/alpine/proj-shared/csc357/changa/dwf1.6144.param +ppn 20 +pemap L1-20 +commap L0
-
 # SMT-2
 jsrun -n$n_procs -a1 -c21 -K1 -r2 ./ChaNGa -p 16384 /gpfs/alpine/proj-shared/csc357/changa/dwf1.6144.param +ppn 40 +pemap L2-41 +commap L0
-
-# SMT-4
-jsrun -n$n_procs -a1 -c21 -K1 -r2 ./ChaNGa -p 16384 /gpfs/alpine/proj-shared/csc357/changa/dwf1.6144.param +ppn 80 +pemap L4-83 +commap L0
 
 date
 ```
@@ -94,11 +88,11 @@ date
 2 processes per node with hyperthreading (SMT-4) seems to work best
 ```
 #!/bin/bash
-#BSUB -W 2:00
-#BSUB -nnodes 1
+#BSUB -W 0:20
+#BSUB -nnodes 16
 #BSUB -P csc357
-#BSUB -J paratreet-ucx-smt1-n1
-#BSUB -o paratreet-ucx-smt1-n1.%J
+#BSUB -J paratreet-ucx-smt1-n16
+#BSUB -o paratreet-ucx-smt1-n16.%J
 #BSUB -alloc_flags "smt1"
 ##BSUB -N
 
@@ -111,14 +105,8 @@ export LD_LIBRARY_PATH=$HOME/work/ucx/install/lib:$HOME/work/pmix-3.1.5/install/
 
 date
 
-# SMT-1
-jsrun -n$n_procs -a1 -c21 -K1 -r2 ./Gravity -f /gpfs/alpine/proj-shared/csc357/changa/dwf1.6144.01472 -i 10 -t bin -d sfc +ppn 20 +pemap L1-20 +commap L0
-
 # SMT-2
 jsrun -n$n_procs -a1 -c21 -K1 -r2 ./Gravity -f /gpfs/alpine/proj-shared/csc357/changa/dwf1.6144.01472 -i 10 -t bin -d sfc +ppn 40 +pemap L2-41 +commap L0
-
-# SMT-4
-jsrun -n$n_procs -a1 -c21 -K1 -r2 ./Gravity -f /gpfs/alpine/proj-shared/csc357/changa/dwf1.6144.01472 -i 10 -t bin -d sfc +ppn 80 +pemap L4-83 +commap L0
 
 date
 ```
