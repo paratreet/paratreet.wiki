@@ -96,7 +96,7 @@ date
 #BSUB -alloc_flags "smt2"
 ##BSUB -N
 
-n_nodes=1
+n_nodes=16
 n_procs=$(($n_nodes * 2))
 
 set -x
