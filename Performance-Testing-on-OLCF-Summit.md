@@ -23,6 +23,7 @@ make -j16
 
 ### ParaTreeT Modifications
 See https://github.com/paratreet/paratreet/wiki/Performance-Testing-on-PSC-Bridges-2
+For lambb, set timestep to be .3e-4 (same as ChaNGa).
 
 ### Validating Interaction Counts
 See https://github.com/paratreet/paratreet/wiki/Performance-Testing-on-PSC-Bridges-2
@@ -33,7 +34,7 @@ See https://github.com/paratreet/paratreet/wiki/Performance-Testing-on-PSC-Bridg
 * Allocation status: `showusage`
 * Cancel: `bkill [Job ID]`
 
-### ChaNGa Param File
+### ChaNGa dwf1.6144 Param File
 ```
 #
 # dwf1.6144 test run
@@ -55,6 +56,28 @@ achOutName = /gpfs/alpine/proj-shared/csc357/changa/dwf1.6144.bench
 iLogInterval = 1
 bStandard = 1
 bDoDensity = 0
+```
+
+### ChaNGa lambb Param File
+```
+#
+# lambs test run
+#
+dLambda = .7
+dOmega0 = .3
+dHubble0 = 2.894405
+nSteps = 10
+# roughly 1/10000th of a Hubble time; single stepping
+dDelta = .3e-4
+dEta = .2
+dTheta = .6
+bComove = 1
+bPeriodic = 1
+nReplicas = 1
+dPeriod = 1.0
+achInFile = /gpfs/alpine/proj-shared/csc357/changa/lambb.00500
+achOutName = /gpfs/alpine/proj-shared/csc357/changa/lambb.bench
+iLogInterval = 1
 ```
 
 ### ChaNGa Batch Script
