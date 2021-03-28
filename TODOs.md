@@ -1,4 +1,5 @@
 ## Known areas of performance improvement
+* Line up decomposition and tree type using center of mass
 * Inline getChild and exchangeChild() using CRTP or something else
 * Switch to a process-level or cpu-level splitting process for KD Decompositions
 * Explore locking partitions-subtrees together when decomposition type is the same
