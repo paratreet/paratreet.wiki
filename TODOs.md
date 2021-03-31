@@ -2,7 +2,6 @@
 * Line up decomposition and tree type using center of mass
 * Inline getChild and exchangeChild() using CRTP or something else
 * Switch to a process-level or cpu-level splitting process for KD Decompositions
-* Explore locking partitions-subtrees together when decomposition type is the same
 * Put partitions-subtrees decomposition phases in parallel to each other
 * Apply loop transposition to up and down traversals
 * Use polymorphism to get rid of children array for leaf nodes
