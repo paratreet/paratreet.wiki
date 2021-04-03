@@ -5,12 +5,14 @@
 * Put partitions-subtrees decomposition phases in parallel to each other
 * Apply loop transposition to up and down traversals
 * Use polymorphism to get rid of children array for leaf nodes
+* Configure message priorities to prioritize processing remote data over local data
 
 ## Short-term
 
 | **TODO** | **Assignee** |
 | :------- | :----------- |
 | Merge Jaemin's loop-unrolled GravityVisitor | |
+| Change TipsyWriter to handle multiple types of particles (dark, gas, star) | |
 | Write SFC prefix-based load balancer | Simeng |
 
 ## Long-term or Lower Priority
