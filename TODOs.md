@@ -13,6 +13,7 @@
 | :------- | :----------- |
 | Merge Jaemin's loop-unrolled GravityVisitor | |
 | Change TipsyWriter to handle multiple types of particles (dark, gas, star) | |
+| Fix out-of-memory after 100k iterations of 10m particles | |
 | Write SFC prefix-based load balancer | Simeng |
 
 ## Long-term or Lower Priority
