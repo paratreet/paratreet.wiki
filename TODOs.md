@@ -12,7 +12,6 @@
 | **TODO** | **Assignee** |
 | :------- | :----------- |
 | Merge Jaemin's loop-unrolled GravityVisitor | |
-| Change TipsyWriter to handle multiple types of particles (dark, gas, star) | |
 | Fix out-of-memory after 100k iterations of 10m particles | |
 | Write SFC prefix-based load balancer | Simeng |
 
@@ -31,6 +30,7 @@
 | :------- | :----------- |
 | Compare SMP vs. non-SMP cache performance | Ajay |
 | Sequential execution optimization | Joseph |
+| Change TipsyWriter to handle multiple types of particles (dark, gas, star) | Joseph |
 | Set up GitHub CI | Jaemin |
 | Set up a correctness testing harness using a real-world input | Jaemin |
 | Ensure correctness with accelerations from subsampled lambs benchmark | Jaemin |
