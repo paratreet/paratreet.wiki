@@ -1,5 +1,6 @@
 ## Known areas of performance improvement
 * Line up decomposition and tree type using center of mass
+* Remove barrier between independent traversals by tagging messages by traversal number.
 * Inline getChild and exchangeChild() using CRTP or something else
 * Switch to a process-level or cpu-level splitting process for KD Decompositions
 * Put partitions-subtrees decomposition phases in parallel to each other
