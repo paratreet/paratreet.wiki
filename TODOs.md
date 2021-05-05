@@ -14,7 +14,7 @@
 | :------- | :----------- |
 | Merge Jaemin's loop-unrolled GravityVisitor | |
 | Fix out-of-memory after 100k iterations of 10m particles | |
-| Add periodic boundary conditions | |
+| Add Ewald summation | |
 | Write SFC prefix-based load balancer | Simeng |
 
 ## Long-term or Lower Priority
