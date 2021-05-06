@@ -13,8 +13,8 @@
 | **TODO** | **Assignee** |
 | :------- | :----------- |
 | Merge Jaemin's loop-unrolled GravityVisitor | |
-| Fix out-of-memory after 100k iterations of 10m particles | |
-| Add Ewald summation | |
+| Reconcile preessures and hexadecapoles | Tom |
+| Add Ewald summation | Tom |
 | Write SFC prefix-based load balancer | Simeng |
 
 ## Long-term or Lower Priority
