@@ -1,5 +1,5 @@
 ## Known areas of performance improvement
-* Line up decomposition and tree type using center of mass
+* Line up decomposition and tree type using center of mass (collocation scheme)
 * Remove barrier between independent traversals by tagging messages by traversal number.
 * Inline getChild and exchangeChild() using CRTP or something else
 * Switch to a process-level or cpu-level splitting process for KD Decompositions
@@ -13,7 +13,7 @@
 | **TODO** | **Assignee** |
 | :------- | :----------- |
 | Merge Jaemin's loop-unrolled GravityVisitor | |
-| Reconcile preessures and hexadecapoles | Tom |
+| Reconcile pressures and hexadecapoles | Tom |
 | Add Ewald summation | Tom |
 | Write SFC prefix-based load balancer | Simeng |
 
