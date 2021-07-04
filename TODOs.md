@@ -20,7 +20,7 @@
 | :------- | :----------- |
 | Allow support for two trees for correlation functions | |
 | Integrate SMP cache into ChaNGa - abandoned | |
-| GPU acceleration | Jaemin |
+| GPU acceleration | Jaemin x Simeng |
 | Compare MPI layer performance with native layers (UCX on Frontera, PAMI on Summit) | |
 
 ## Completed
