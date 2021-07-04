@@ -1,8 +1,8 @@
 ## Known areas of performance improvement
-* Remove barrier between independent traversals by tagging messages by traversal number.
-* Inline getChild and exchangeChild() using CRTP or something else
-* Switch to a process-level or cpu-level splitting process for KD Decompositions
 * Apply loop transposition to up and down traversals
+* Remove barrier between independent traversals by tagging messages by traversal number.
+* Switch to a process-level or cpu-level splitting process for KD Decomposition.
+* Inline getChild and exchangeChild() using CRTP or something else
 * Use polymorphism to get rid of children array for leaf nodes for space reasons
 
 ## Short-term
