@@ -18,7 +18,6 @@
 
 | **TODO** | **Assignee** |
 | :------- | :----------- |
-| Remove dependence on CentroidData in src | |
 | Allow support for two trees for correlation functions | |
 | Integrate SMP cache into ChaNGa - abandoned | |
 | GPU acceleration | Jaemin |
@@ -51,3 +50,4 @@
 | Investigate message priorities to prioritize processing remote data over local data | Simeng |
 | Line up decomposition and tree type using center of mass (collocation scheme) | Joseph |
 | Fix hexadecapole calculations | Tom |
+| Remove dependence on CentroidData in src | Justin |
