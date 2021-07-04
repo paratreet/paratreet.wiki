@@ -1,19 +1,16 @@
 ## Known areas of performance improvement
-* Line up decomposition and tree type using center of mass (collocation scheme)
 * Remove barrier between independent traversals by tagging messages by traversal number.
 * Inline getChild and exchangeChild() using CRTP or something else
 * Switch to a process-level or cpu-level splitting process for KD Decompositions
-* Put partitions-subtrees decomposition phases in parallel to each other
 * Apply loop transposition to up and down traversals
-* Use polymorphism to get rid of children array for leaf nodes
-* Configure message priorities to prioritize processing remote data over local data
+* Use polymorphism to get rid of children array for leaf nodes for space reasons
 
 ## Short-term
 
 | **TODO** | **Assignee** |
 | :------- | :----------- |
 | Merge Jaemin's loop-unrolled GravityVisitor | |
-| Reconcile pressures and hexadecapoles | Tom |
+| Reconcile pressures | Tom |
 | Add Ewald summation | Tom |
 | Write SFC prefix-based load balancer | Simeng |
 
@@ -51,3 +48,6 @@
 | Get TRAM to work | Justin |
 | Change KD and SFC decomposition to be parallel | Joseph |
 | Incorporate sampling in histogramming phase for decomposition (see [paper](https://arxiv.org/pdf/1803.01237.pdf)) | Joseph |
+| Investigate message priorities to prioritize processing remote data over local data | Simeng |
+| Line up decomposition and tree type using center of mass (collocation scheme) | Joseph |
+| Fix hexadecapole calculations | Tom |
