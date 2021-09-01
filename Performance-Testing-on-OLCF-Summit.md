@@ -34,6 +34,9 @@ See https://github.com/paratreet/paratreet/wiki/Performance-Testing-on-PSC-Bridg
 * Allocation status: `showusage`
 * Cancel: `bkill [Job ID]`
 
+### Benchmark Files
+* https://github.com/N-BodyShop/changa/wiki/ChaNGa-Benchmarks
+
 ### ChaNGa dwf1.6144 Param File (50M particles)
 ```
 #
