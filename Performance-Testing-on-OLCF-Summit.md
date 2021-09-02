@@ -17,6 +17,7 @@ You need to install PMIx (v3.1.5 or later) and UCX (v1.9.0 or later) in separate
 
 ### ChaNGa Build
 ```
+export CHARM_HOME=$HOME/charm-paratreet
 ./configure --enable-interlist=0 --disable-hexadecapole
 make -j16
 ```
