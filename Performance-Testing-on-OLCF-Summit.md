@@ -4,7 +4,7 @@ You will need the `cmake` module to build Charm++ with `cmake`.
 module load cmake
 ```
 
-### ~Charm++ PAMILRTS Build~
+### Charm++ PAMILRTS Build
 ```
 ./build ChaNGa pamilrts-linux-ppc64le smp -j16 --with-production
 ```
