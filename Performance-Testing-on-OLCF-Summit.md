@@ -117,6 +117,33 @@ date
 
 ### ParaTreeT Batch Script
 2 processes per node with SMT-2 seems to work best
+
+#### PAMILRTS
+```
+#!/bin/bash
+#BSUB -W 0:20
+#BSUB -nnodes 16
+#BSUB -P csc357
+#BSUB -J paratreet-pami-smt2-n16
+#BSUB -o paratreet-pami-smt2-n16.%J
+#BSUB -alloc_flags "smt4"
+##BSUB -N
+
+n_nodes=16
+n_procs=$(($n_nodes * 2))
+
+set -x
+cd $HOME/work/paratreet/examples
+
+date
+
+# SMT-2
+jsrun -n$n_procs -a1 -c21 -K1 -r2 ./Gravity -f /gpfs/alpine/proj-shared/csc357/changa/lambb.00500 -i 10 -t bin -d sfc +ppn 42 +pemap L0-83:2
+
+date
+```
+
+#### UCX
 ```
 #!/bin/bash
 #BSUB -W 0:20
