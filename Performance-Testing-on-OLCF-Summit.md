@@ -100,7 +100,6 @@ iLogInterval = 1
 #BSUB -J changa-pami-n16
 #BSUB -o changa-pami-n16.%J
 #BSUB -alloc_flags "smt4"
-##BSUB -N
 
 n_nodes=16
 n_procs=$(($n_nodes * 2))
@@ -124,8 +123,7 @@ date
 #BSUB -P csc357
 #BSUB -J changa-ucx-n16
 #BSUB -o changa-ucx-n16.%J
-#BSUB -alloc_flags "smt2"
-##BSUB -N
+#BSUB -alloc_flags "smt4"
 
 n_nodes=16
 n_procs=$(($n_nodes * 2))
@@ -137,7 +135,7 @@ export LD_LIBRARY_PATH=$HOME/ucx-1.11.1/install/lib:$HOME/pmix-3.1.5/install/lib
 date
 
 # SMT-2
-jsrun -n$n_procs -a1 -c21 -K1 -r2 ./ChaNGa.ucx /gpfs/alpine/proj-shared/csc357/changa/lambb.param +ppn 40 +pemap L2-41 +commap L0 +balancer DummyLB
+jsrun -n$n_procs -a1 -c21 -K1 -r2 ./ChaNGa.ucx /gpfs/alpine/proj-shared/csc357/changa/lambb.param +ppn 40 +pemap L4-83:2 +commap L0 +balancer DummyLB
 
 date
 ```
@@ -154,7 +152,6 @@ date
 #BSUB -J paratreet-pami-n16
 #BSUB -o paratreet-pami-n16.%J
 #BSUB -alloc_flags "smt4"
-##BSUB -N
 
 n_nodes=16
 n_procs=$(($n_nodes * 2))
@@ -178,8 +175,7 @@ date
 #BSUB -P csc357
 #BSUB -J paratreet-ucx-n16
 #BSUB -o paratreet-ucx-n16.%J
-#BSUB -alloc_flags "smt2"
-##BSUB -N
+#BSUB -alloc_flags "smt4"
 
 n_nodes=16
 n_procs=$(($n_nodes * 2))
@@ -191,7 +187,7 @@ export LD_LIBRARY_PATH=$HOME/ucx-1.11.1/install/lib:$HOME/pmix-3.1.5/install/lib
 date
 
 # SMT-2
-jsrun -n$n_procs -a1 -c21 -K1 -r2 ./Gravity.ucx -f /gpfs/alpine/proj-shared/csc357/changa/lambb.00500 -i 10 -t bin -d sfc +ppn 40 +pemap L2-41 +commap L0
+jsrun -n$n_procs -a1 -c21 -K1 -r2 ./Gravity.ucx -f /gpfs/alpine/proj-shared/csc357/changa/lambb.00500 -i 10 -t bin -d sfc +ppn 40 +pemap L4-83:2 +commap L0
 
 date
 ```
