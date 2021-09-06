@@ -111,7 +111,7 @@ cd $HOME/work/changa
 date
 
 # SMT-2
-jsrun -n$n_procs -a1 -c21 -K1 -r2 ./ChaNGa.bench /gpfs/alpine/proj-shared/csc357/changa/lambb.param +ppn 42 +pemap L0-83:2 +balancer DummyLB
+jsrun -n$n_procs -a1 -c21 -K1 -r2 ./ChaNGa.pami/gpfs/alpine/proj-shared/csc357/changa/lambb.param +ppn 42 +pemap L0-83:2 +balancer DummyLB
 
 date
 ```
@@ -132,12 +132,12 @@ n_procs=$(($n_nodes * 2))
 
 set -x
 cd $HOME/work/changa
-export LD_LIBRARY_PATH=$HOME/work/ucx/install/lib:$HOME/work/pmix-3.1.5/install/lib:$LD_LIBRARY_PATH
+export LD_LIBRARY_PATH=$HOME/ucx-1.11.1/install/lib:$HOME/pmix-3.1.5/install/lib:$LD_LIBRARY_PATH
 
 date
 
 # SMT-2
-jsrun -n$n_procs -a1 -c21 -K1 -r2 ./ChaNGa.bench /gpfs/alpine/proj-shared/csc357/changa/lambb.param +ppn 40 +pemap L2-41 +commap L0 +balancer DummyLB
+jsrun -n$n_procs -a1 -c21 -K1 -r2 ./ChaNGa.ucx /gpfs/alpine/proj-shared/csc357/changa/lambb.param +ppn 40 +pemap L2-41 +commap L0 +balancer DummyLB
 
 date
 ```
@@ -165,7 +165,7 @@ cd $HOME/work/paratreet/examples
 date
 
 # SMT-2
-jsrun -n$n_procs -a1 -c21 -K1 -r2 ./Gravity.bench -f /gpfs/alpine/proj-shared/csc357/changa/lambb.00500 -i 10 -t bin -d sfc +ppn 42 +pemap L0-83:2
+jsrun -n$n_procs -a1 -c21 -K1 -r2 ./Gravity.pami -f /gpfs/alpine/proj-shared/csc357/changa/lambb.00500 -i 10 -t bin -d sfc +ppn 42 +pemap L0-83:2
 
 date
 ```
@@ -186,12 +186,12 @@ n_procs=$(($n_nodes * 2))
 
 set -x
 cd $HOME/work/paratreet/examples
-export LD_LIBRARY_PATH=$HOME/work/ucx/install/lib:$HOME/work/pmix-3.1.5/install/lib:$LD_LIBRARY_PATH
+export LD_LIBRARY_PATH=$HOME/ucx-1.11.1/install/lib:$HOME/pmix-3.1.5/install/lib:$LD_LIBRARY_PATH
 
 date
 
 # SMT-2
-jsrun -n$n_procs -a1 -c21 -K1 -r2 ./Gravity.bench -f /gpfs/alpine/proj-shared/csc357/changa/lambb.00500 -i 10 -t bin -d sfc +ppn 40 +pemap L2-41 +commap L0
+jsrun -n$n_procs -a1 -c21 -K1 -r2 ./Gravity.ucx -f /gpfs/alpine/proj-shared/csc357/changa/lambb.00500 -i 10 -t bin -d sfc +ppn 40 +pemap L2-41 +commap L0
 
 date
 ```
