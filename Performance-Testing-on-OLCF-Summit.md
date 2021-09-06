@@ -111,7 +111,7 @@ cd $HOME/work/changa
 date
 
 # SMT-2
-jsrun -n$n_procs -a1 -c21 -K1 -r2 ./ChaNGa.bench /gpfs/alpine/proj-shared/csc357/changa/lambb.00500 +ppn 42 +pemap L0-83:2 +balancer DummyLB
+jsrun -n$n_procs -a1 -c21 -K1 -r2 ./ChaNGa.bench /gpfs/alpine/proj-shared/csc357/changa/lambb.param +ppn 42 +pemap L0-83:2 +balancer DummyLB
 
 date
 ```
@@ -137,7 +137,7 @@ export LD_LIBRARY_PATH=$HOME/work/ucx/install/lib:$HOME/work/pmix-3.1.5/install/
 date
 
 # SMT-2
-jsrun -n$n_procs -a1 -c21 -K1 -r2 ./ChaNGa.bench /gpfs/alpine/proj-shared/csc357/changa/lambb.00500 +ppn 40 +pemap L2-41 +commap L0 +balancer DummyLB
+jsrun -n$n_procs -a1 -c21 -K1 -r2 ./ChaNGa.bench /gpfs/alpine/proj-shared/csc357/changa/lambb.param +ppn 40 +pemap L2-41 +commap L0 +balancer DummyLB
 
 date
 ```
