@@ -4,12 +4,17 @@ You will need the `cmake` module to build Charm++ with `cmake`.
 module load cmake
 ```
 
-### Charm++ PAMILRTS Build
+### Charm++
+
+You need to ensure that https://github.com/UIUC-PPL/charm/pull/3449 has been merged in to your Charm++ so that it doesn't hang at large node counts.
+Passing `+no_isomalloc_sync` at runtime gets rid of hang issues with the PAMILRTS layer at large scale.
+
+#### PAMILRTS Build
 ```
 ./build ChaNGa pamilrts-linux-ppc64le smp -j16 --with-production
 ```
 
-### Charm++ UCX Build
+#### UCX Build
 You need to install PMIx (v3.1.5 or later) and UCX (v1.9.0 or later) in separate folders and pass them to the Charm++ build command.
 ```
 ./build ChaNGa ucx-linux-ppc64le smp openpmix -j16 --with-production --basedir=$HOME/work/pmix-3.1.5/install --basedir=$HOME/work/ucx/install
@@ -88,58 +93,6 @@ achOutName = /gpfs/alpine/proj-shared/csc357/changa/lambb.bench
 iLogInterval = 1
 ```
 
-### ChaNGa Batch Script
-2 processes per node with SMT-2 seems to work best
-
-#### PAMILRTS
-```
-#!/bin/bash
-#BSUB -W 0:20
-#BSUB -nnodes 16
-#BSUB -P csc357
-#BSUB -J changa-pami-n16
-#BSUB -o changa-pami-n16.%J
-#BSUB -alloc_flags "smt4"
-
-n_nodes=16
-n_procs=$(($n_nodes * 2))
-
-set -x
-cd $HOME/work/changa
-
-date
-
-# SMT-2
-jsrun -n$n_procs -a1 -c21 -K1 -r2 ./ChaNGa.pami/gpfs/alpine/proj-shared/csc357/changa/lambb.param +ppn 42 +pemap L0-83:2 +balancer DummyLB
-
-date
-```
-
-#### UCX
-```
-#!/bin/bash
-#BSUB -W 0:20
-#BSUB -nnodes 16
-#BSUB -P csc357
-#BSUB -J changa-ucx-n16
-#BSUB -o changa-ucx-n16.%J
-#BSUB -alloc_flags "smt4"
-
-n_nodes=16
-n_procs=$(($n_nodes * 2))
-
-set -x
-cd $HOME/work/changa
-export LD_LIBRARY_PATH=$HOME/ucx-1.11.1/install/lib:$HOME/pmix-3.1.5/install/lib:$LD_LIBRARY_PATH
-
-date
-
-# SMT-2
-jsrun -n$n_procs -a1 -c21 -K1 -r2 ./ChaNGa.ucx /gpfs/alpine/proj-shared/csc357/changa/lambb.param +ppn 40 +pemap L4-83:2 +commap L0 +balancer DummyLB
-
-date
-```
-
 ### ParaTreeT Batch Script
 2 processes per node with SMT-2 seems to work best
 
@@ -162,7 +115,7 @@ cd $HOME/work/paratreet/examples
 date
 
 # SMT-2
-jsrun -n$n_procs -a1 -c21 -K1 -r2 ./Gravity.pami -f /gpfs/alpine/proj-shared/csc357/changa/lambb.00500 -i 10 -t bin -d sfc +ppn 42 +pemap L0-83:2
+jsrun -n$n_procs -a1 -c21 -K1 -r2 ./Gravity.pami -f /gpfs/alpine/proj-shared/csc357/changa/lambb.00500 -i 10 -t bin -d sfc +ppn 42 +pemap L0-83:2 +no_isomalloc_sync
 
 date
 ```
@@ -188,6 +141,58 @@ date
 
 # SMT-2
 jsrun -n$n_procs -a1 -c21 -K1 -r2 ./Gravity.ucx -f /gpfs/alpine/proj-shared/csc357/changa/lambb.00500 -i 10 -t bin -d sfc +ppn 40 +pemap L4-83:2 +commap L0
+
+date
+```
+
+### ChaNGa Batch Script
+2 processes per node with SMT-2 seems to work best
+
+#### PAMILRTS
+```
+#!/bin/bash
+#BSUB -W 0:20
+#BSUB -nnodes 16
+#BSUB -P csc357
+#BSUB -J changa-pami-n16
+#BSUB -o changa-pami-n16.%J
+#BSUB -alloc_flags "smt4"
+
+n_nodes=16
+n_procs=$(($n_nodes * 2))
+
+set -x
+cd $HOME/work/changa
+
+date
+
+# SMT-2
+jsrun -n$n_procs -a1 -c21 -K1 -r2 ./ChaNGa.pami/gpfs/alpine/proj-shared/csc357/changa/lambb.param +ppn 42 +pemap L0-83:2 +balancer DummyLB +no_isomalloc_sync
+
+date
+```
+
+#### UCX
+```
+#!/bin/bash
+#BSUB -W 0:20
+#BSUB -nnodes 16
+#BSUB -P csc357
+#BSUB -J changa-ucx-n16
+#BSUB -o changa-ucx-n16.%J
+#BSUB -alloc_flags "smt4"
+
+n_nodes=16
+n_procs=$(($n_nodes * 2))
+
+set -x
+cd $HOME/work/changa
+export LD_LIBRARY_PATH=$HOME/ucx-1.11.1/install/lib:$HOME/pmix-3.1.5/install/lib:$LD_LIBRARY_PATH
+
+date
+
+# SMT-2
+jsrun -n$n_procs -a1 -c21 -K1 -r2 ./ChaNGa.ucx /gpfs/alpine/proj-shared/csc357/changa/lambb.param +ppn 40 +pemap L4-83:2 +commap L0 +balancer DummyLB
 
 date
 ```
