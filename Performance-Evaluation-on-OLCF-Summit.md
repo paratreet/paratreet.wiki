@@ -88,7 +88,7 @@ date
 ```
 
 ## Validating Interaction Counts
-See https://github.com/paratreet/paratreet/wiki/Performance-Testing-on-PSC-Bridges-2
+Use `-DCOUNT_INTERACTIONS=1` in `Makefile`
 
 # ChaNGa
 
@@ -207,6 +207,10 @@ jsrun -n$n_procs -a1 -c21 -K1 -r2 ./ChaNGa.ucx /gpfs/alpine/proj-shared/csc357/c
 
 date
 ```
+
+## Validating Interaction Counts
+Use `-DCOUNT_INTERACTIONS=1` in `Makefile`
+After configure, add `-DCHANGA_REFACTOR_PRINT_INTERACTIONS` to `defines` in `Makefile`
 
 # OLCF Summit
 
