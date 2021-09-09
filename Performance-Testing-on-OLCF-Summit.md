@@ -1,104 +1,44 @@
-### Modules
+# ParaTreeT
+
+## 1. Download Lambb Benchmark
+
+If the benchmark is not already available in `/gpfs/alpine/proj-shared/csc357/changa`, download both `lambb.param` and `lambb.00500` files from https://github.com/N-BodyShop/changa/wiki/ChaNGa-Benchmarks.
+
+## 2. Build Charm++
 You will need the `cmake` module to build Charm++ with `cmake`.
 ```
 module load cmake
 ```
 
-### Charm++
-
 You need to ensure that https://github.com/UIUC-PPL/charm/pull/3449 has been merged in to your Charm++ so that it doesn't hang at large node counts.
 Passing `+no_isomalloc_sync` at runtime gets rid of hang issues with the PAMILRTS layer at large scale.
 
-#### PAMILRTS Build
+### PAMILRTS Build (Recommended)
 ```
 ./build ChaNGa pamilrts-linux-ppc64le smp -j16 --with-production
 ```
 
-#### UCX Build
+### UCX Build
 You need to install PMIx (v3.1.5 or later) and UCX (v1.9.0 or later) in separate folders and pass them to the Charm++ build command.
 ```
 ./build ChaNGa ucx-linux-ppc64le smp openpmix -j16 --with-production --basedir=$HOME/work/pmix-3.1.5/install --basedir=$HOME/work/ucx/install
 ```
 
-### ChaNGa Build
-```
-git clone git@github.com:N-BodyShop/changa.git
-git clone git@github.com:N-BodyShop/utility.git
+## 3. Build ParaTreeT
 
-cd changa
-export CHARMC=$HOME/work/charm-paratreet/bin/charmc
-./configure --enable-interlist=0 --disable-hexadecapole
-make -j16
+To match the timestep size with ChaNGa, you need to have the `getTimeStep` function in `examples/Gravity.C` return the same value as ChaNGa's `dDelta`, which is specified in the param file of the benchmark (e.g., `lambb.param`). When you want to run the lambb benchmark, make the following modification:
+```
+Real ExMain::getTimeStep(...) { return .3e-4; }
 ```
 
-### ParaTreeT Modifications
-* To match timestep size with ChaNGa, have the `getTimeStep` function just return the same value as ChaNGa's `dDelta` (specified in param file), e.g.
-```
-Real getTimeStep(...) { return .01e-3; }
-```
+You will also need to change the `-DHEXADECAPOLE` to `-DBARNESHUT` in `examples/Makefile`. The hexadecapole-based simulation fails when compiled with `-Ofast` and needs to be compiled with `-O3` or lower.
 
-### Validating Interaction Counts
-See https://github.com/paratreet/paratreet/wiki/Performance-Testing-on-PSC-Bridges-2
+You can then build ParaTreeT by following the directions in https://github.com/paratreet/paratreet/.
 
-### Job Management
-* Submission: `bsub paratreet.sh`
-* Check status: `bjobs`
-* Allocation status: `showusage`
-* Cancel: `bkill [Job ID]`
+## 4. Run ParaTreeT with Lambb Benchmark
+2 processes per node with SMT-2 seems to work best on Summit.
 
-### Benchmark Files
-* https://github.com/N-BodyShop/changa/wiki/ChaNGa-Benchmarks
-
-### ChaNGa dwf1.6144 Param File (50M particles)
-```
-#
-# dwf1.6144 test run
-#
-dLambda = .7
-dOmega0 = .3
-dHubble0 = 2.894405
-nSteps = 10
-# Tiny step to force single stepping
-dDelta = .01e-3
-dEta = .2
-dTheta = .7
-bComove = 1
-bPeriodic = 1
-nReplicas = 1
-dPeriod = 1.0
-achInFile = /gpfs/alpine/proj-shared/csc357/changa/dwf1.6144.01472
-achOutName = /gpfs/alpine/proj-shared/csc357/changa/dwf1.6144.bench
-iLogInterval = 1
-bStandard = 1
-bDoDensity = 0
-```
-
-### ChaNGa lambb Param File (80M particles)
-```
-#
-# lambs test run
-#
-dLambda = .7
-dOmega0 = .3
-dHubble0 = 2.894405
-nSteps = 10
-# roughly 1/10000th of a Hubble time; single stepping
-dDelta = .3e-4
-dEta = .2
-dTheta = .6
-bComove = 1
-bPeriodic = 1
-nReplicas = 1
-dPeriod = 1.0
-achInFile = /gpfs/alpine/proj-shared/csc357/changa/lambb.00500
-achOutName = /gpfs/alpine/proj-shared/csc357/changa/lambb.bench
-iLogInterval = 1
-```
-
-### ParaTreeT Batch Script
-2 processes per node with SMT-2 seems to work best
-
-#### PAMILRTS
+### PAMILRTS Batch Script
 ```
 #!/bin/bash
 #BSUB -W 0:20
@@ -122,7 +62,7 @@ jsrun -n$n_procs -a1 -c21 -K1 -r2 ./Gravity.pami -f /gpfs/alpine/proj-shared/csc
 date
 ```
 
-#### UCX
+### UCX Batch Script
 ```
 #!/bin/bash
 #BSUB -W 0:20
@@ -142,15 +82,82 @@ export LD_LIBRARY_PATH=$HOME/ucx-1.11.1/install/lib:$HOME/pmix-3.1.5/install/lib
 date
 
 # SMT-2
-jsrun -n$n_procs -a1 -c21 -K1 -r2 ./Gravity.ucx -f /gpfs/alpine/proj-shared/csc357/changa/lambb.00500 -i 10 -t bin -d sfc +ppn 40 +pemap L4-83:2 +commap L0
+jsrun -n$n_procs -a1 -c21 -K1 -r2 ./Gravity.ucx -f /gpfs/alpine/proj-shared/csc357/changa/lambb.00500 -i 10 -t bin -d sfc +ppn 40 +pemap L4-83:2 +commap L0 +no_isomalloc_sync
 
 date
 ```
 
-### ChaNGa Batch Script
-2 processes per node with SMT-2 seems to work best
+## Validating Interaction Counts
+See https://github.com/paratreet/paratreet/wiki/Performance-Testing-on-PSC-Bridges-2
 
-#### PAMILRTS
+# ChaNGa
+
+You should have the Lambb benchmark ready and Charm++ built.
+
+## 1. Build ChaNGa
+```
+git clone git@github.com:N-BodyShop/changa.git
+git clone git@github.com:N-BodyShop/utility.git
+
+cd changa
+export CHARMC=$HOME/work/charm-paratreet/bin/charmc
+./configure --enable-interlist=0 --disable-hexadecapole
+make -j16
+```
+
+## 2. Modify Parameter File
+
+### dwf1.6144 (50M particles)
+```
+#
+# dwf1.6144 test run
+#
+dLambda = .7
+dOmega0 = .3
+dHubble0 = 2.894405
+nSteps = 10
+# Tiny step to force single stepping
+dDelta = .01e-3
+dEta = .2
+dTheta = .7
+bComove = 1
+bPeriodic = 1
+nReplicas = 1
+dPeriod = 1.0
+achInFile = /gpfs/alpine/proj-shared/csc357/changa/dwf1.6144.01472
+achOutName = /gpfs/alpine/proj-shared/csc357/changa/dwf1.6144.bench
+iLogInterval = 1
+bStandard = 1
+bDoDensity = 0
+```
+
+### lambb (80M particles)
+```
+#
+# lambs test run
+#
+dLambda = .7
+dOmega0 = .3
+dHubble0 = 2.894405
+nSteps = 10
+# roughly 1/10000th of a Hubble time; single stepping
+dDelta = .3e-4
+dEta = .2
+dTheta = .6
+bComove = 1
+bPeriodic = 1
+nReplicas = 1
+dPeriod = 1.0
+achInFile = /gpfs/alpine/proj-shared/csc357/changa/lambb.00500
+achOutName = /gpfs/alpine/proj-shared/csc357/changa/lambb.bench
+iLogInterval = 1
+```
+
+## 3. Run ChaNGa
+
+2 processes per node with SMT-2 seems to work best on Summit.
+
+### PAMILRTS Batch Script
 ```
 #!/bin/bash
 #BSUB -W 0:20
@@ -174,7 +181,7 @@ jsrun -n$n_procs -a1 -c21 -K1 -r2 ./ChaNGa.pami/gpfs/alpine/proj-shared/csc357/c
 date
 ```
 
-#### UCX
+### UCX Batch Script
 ```
 #!/bin/bash
 #BSUB -W 0:20
@@ -194,7 +201,15 @@ export LD_LIBRARY_PATH=$HOME/ucx-1.11.1/install/lib:$HOME/pmix-3.1.5/install/lib
 date
 
 # SMT-2
-jsrun -n$n_procs -a1 -c21 -K1 -r2 ./ChaNGa.ucx /gpfs/alpine/proj-shared/csc357/changa/lambb.param +ppn 40 +pemap L4-83:2 +commap L0 +balancer DummyLB
+jsrun -n$n_procs -a1 -c21 -K1 -r2 ./ChaNGa.ucx /gpfs/alpine/proj-shared/csc357/changa/lambb.param +ppn 40 +pemap L4-83:2 +commap L0 +balancer DummyLB +no_isomalloc_sync
 
 date
 ```
+
+# OLCF Summit
+
+## Job Management
+* Submission: `bsub paratreet.sh`
+* Check status: `bjobs`
+* Allocation status: `showusage`
+* Cancel: `bkill [Job ID]`
