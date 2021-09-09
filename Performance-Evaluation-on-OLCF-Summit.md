@@ -2,7 +2,7 @@
 
 ## 1. Download Lambb Benchmark
 
-If the benchmark is not already available in `/gpfs/alpine/proj-shared/csc357/changa`, download both `lambb.param` and `lambb.00500` files from https://github.com/N-BodyShop/changa/wiki/ChaNGa-Benchmarks.
+If the benchmark is not already available in `/gpfs/alpine/proj-shared/csc357/changa` on Summit, download both `lambb.param` and `lambb.00500` files from https://github.com/N-BodyShop/changa/wiki/ChaNGa-Benchmarks.
 
 ## 2. Build Charm++
 You will need the `cmake` module to build Charm++ with `cmake`.
