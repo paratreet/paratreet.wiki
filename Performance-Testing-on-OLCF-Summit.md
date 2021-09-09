@@ -32,8 +32,10 @@ make -j16
 ```
 
 ### ParaTreeT Modifications
-See https://github.com/paratreet/paratreet/wiki/Performance-Testing-on-PSC-Bridges-2
-For lambb, set timestep to be .3e-4 (same as ChaNGa).
+* To match timestep size with ChaNGa, have the `getTimeStep` function just return the same value as ChaNGa's `dDelta` (specified in param file), e.g.
+```
+Real getTimeStep(...) { return .01e-3; }
+```
 
 ### Validating Interaction Counts
 See https://github.com/paratreet/paratreet/wiki/Performance-Testing-on-PSC-Bridges-2
