@@ -107,6 +107,8 @@ make -j16
 
 ## 2. Modify Parameter File
 
+You may need to modify the parameter file and specify where the benchmark file is located.
+
 ### dwf1.6144 (50M particles)
 ```
 #
