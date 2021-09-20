@@ -41,15 +41,20 @@ You can then build ParaTreeT by following the directions in https://github.com/p
 ### PAMILRTS Batch Script
 ```
 #!/bin/bash
-#BSUB -W 0:20
-#BSUB -nnodes 16
+#BSUB -W 0:10
+#BSUB -nnodes 256
 #BSUB -P csc357
-#BSUB -J paratreet-pami-n16
-#BSUB -o paratreet-pami-n16.%J
+#BSUB -J paratreet-pami-n256-o1
+#BSUB -o paratreet-pami-n256-o1.%J
 #BSUB -alloc_flags "smt4"
 
-n_nodes=16
+n_nodes=256
+odf=1 # Overdecomposition factor
+
 n_procs=$(($n_nodes * 2))
+n_pes=$(($n_procs * 42))
+n_subtrees=$(($n_pes * $odf))
+n_partitions=$(($n_pes * $odf))
 
 set -x
 cd $HOME/work/paratreet/examples
@@ -57,7 +62,7 @@ cd $HOME/work/paratreet/examples
 date
 
 # SMT-2
-jsrun -n$n_procs -a1 -c21 -K1 -r2 ./Gravity.pami -f /gpfs/alpine/proj-shared/csc357/changa/lambb.00500 -i 10 -t bin -d sfc +ppn 42 +pemap L0-83:2 +no_isomalloc_sync
+jsrun -n$n_procs -a1 -c21 -K1 -r2 ./Gravity.pami -f /gpfs/alpine/proj-shared/csc357/changa/lambb.00500 -i 10 -t bin -d sfc -n $n_subtrees -p $n_partitions +ppn 42 +pemap L0-83:2 +no_isomalloc_sync
 
 date
 ```
