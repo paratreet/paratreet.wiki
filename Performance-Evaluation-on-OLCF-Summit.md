@@ -140,7 +140,7 @@ bDoDensity = 0
 
 ### lambb (80M particles)
 
-**Change dTheta to .7 to match ParaTreeT!**
+**Change dTheta from .6 to .7 to match ParaTreeT!**
 ```
 #
 # lambs test run
