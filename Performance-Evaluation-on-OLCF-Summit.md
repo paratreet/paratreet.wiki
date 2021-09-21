@@ -139,6 +139,8 @@ bDoDensity = 0
 ```
 
 ### lambb (80M particles)
+
+**Change dTheta to .7 to match ParaTreeT!**
 ```
 #
 # lambs test run
@@ -150,7 +152,7 @@ nSteps = 10
 # roughly 1/10000th of a Hubble time; single stepping
 dDelta = .3e-4
 dEta = .2
-dTheta = .6
+dTheta = .7
 bComove = 1
 bPeriodic = 1
 nReplicas = 1
