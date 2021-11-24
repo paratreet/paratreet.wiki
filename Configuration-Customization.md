@@ -11,6 +11,8 @@ One may specify custom configuration types while implementing Paratreet main cla
               this->register_field("dGravitationalConstant", false, gravitationalConstant);
          }
 
+         GravityConfiguration(CkMigrateMessage* m) : paratreet::Configuration(m) {}
+
          virtual void pup(PUP::er &p) override {
               paratreet::Configuration::pup(p);
               p | gravitationalConstant;
