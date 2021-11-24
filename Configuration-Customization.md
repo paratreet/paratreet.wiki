@@ -26,7 +26,8 @@ This example allows reading an _optional_, double-typed field from `*.param` fil
 * PUP'ing user-defined fields.
 * Referring to `PUPable_decl_inside`.
 
-Accessing members of a custom configuration type can be achieved via: `paratreet::getConfiguration<GravityConfiguration>().gravitationalConstant`.
+Accessing members of a custom configuration type can be achieved via:
+`paratreet::getConfiguration<GravityConfiguration>().gravitationalConstant`.
 
 The `register_field` call works as follows: `register_field(<fieldName>, <required>, <field>);`
 
