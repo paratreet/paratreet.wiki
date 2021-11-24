@@ -27,7 +27,7 @@ This example allows reading an _optional_, double-typed field from `*.param` fil
 * Referring to `PUPable_decl_inside`.
 
 Accessing members of a custom configuration type can be achieved via:
-`paratreet::getConfiguration<GravityConfiguration>().gravitationalConstant`.
+`paratreet::getConfiguration<GravityConfiguration>().gravitationalConstant`
 
 The `register_field` call works as follows: `register_field(<fieldName>, <required>, <field>);`
 
@@ -40,3 +40,6 @@ The prefixes of field names indicate their type:
 | d        | double      |
 | i \| n   | int         |
 | ach \| s | std::string |
+
+If one needs fields of a custom data-type, they need to write a value acceptor method. We defer to `Configuration.h` for examples, specifically:
+`inline void Field<...>::accept(const Value& value)`
