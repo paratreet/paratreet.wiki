@@ -1,6 +1,5 @@
 ## Known areas of performance improvement
 * Apply loop transposition to up and down traversals
-* Remove barrier between independent traversals by tagging messages by traversal number.
 * Switch to a process-level or cpu-level splitting process for KD Decomposition.
 * Inline getChild and exchangeChild() using CRTP or something else
 * Use polymorphism to get rid of children array for leaf nodes for space reasons
@@ -10,9 +9,8 @@
 | **TODO** | **Assignee** |
 | :------- | :----------- |
 | Merge Jaemin's loop-unrolled GravityVisitor | |
-| Reconcile pressures | Tom |
 | Add Ewald summation | Tom |
-| Write SFC prefix-based load balancer | Simeng |
+
 
 ## Long-term or Lower Priority
 
@@ -51,3 +49,6 @@
 | Line up decomposition and tree type using center of mass (collocation scheme) | Joseph |
 | Fix hexadecapole calculations | Tom |
 | Remove dependence on CentroidData in src | Justin |
+| Remove barrier between independent traversals by tagging messages by traversal number | Joseph
+| Write SFC prefix-based load balancer | Simeng |
+| Reconcile pressures | Tom |
