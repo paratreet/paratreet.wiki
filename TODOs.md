@@ -1,5 +1,5 @@
 ## Known areas of performance improvement
-* Apply loop transposition to up and down traversals
+* Apply loop transposition and pausing to up and down traversals
 * Switch to a process-level or cpu-level splitting process for KD Decomposition.
 * Inline getChild and exchangeChild() using CRTP or something else
 * Use polymorphism to get rid of children array for leaf nodes for space reasons
@@ -8,8 +8,8 @@
 
 | **TODO** | **Assignee** |
 | :------- | :----------- |
-| Merge Jaemin's loop-unrolled GravityVisitor | |
-| Add Ewald summation | Tom |
+| Hand-vectorize GravityVisitor | |
+| Add Ewald summation | Tom | 
 
 
 ## Long-term or Lower Priority
