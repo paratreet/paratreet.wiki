@@ -21,6 +21,7 @@ In your traversal function you will start a traversal with a start function. Cha
 
 You need to make a charm interface file that will look something like this:
 `
+
 mainmodule Main {
     extern module paratreet;
 
