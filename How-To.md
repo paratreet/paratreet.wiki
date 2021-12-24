@@ -59,7 +59,7 @@ proxy_pack.cache.resetCachedParticles(proxy_pack.partition);
 
 After you call any function that will be executed in parallel (eg. start a traversal) to be completely finished, you must call CkWaitQD(), which will wait until there are no more outstanding communications. 
 If you want to edit leaves’ Data outside of a traversal, you should call the Per Leaf function. 
-``
+
       proxy_pack.partition.callPerLeafFn(
         PARATREET_PER_LEAF_FN(CollisionResolveFn, CentroidData),
         CkCallbackResumeThread()
