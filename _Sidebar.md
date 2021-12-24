@@ -6,7 +6,7 @@
 
 ### Developers
 
-[Outline](https://github.com/paratreet/paratreet/wiki/Outline)
+[Workflow Outline](https://github.com/paratreet/paratreet/wiki/Outline)
 
 [TODOs](https://github.com/paratreet/paratreet/wiki/TODOs)
 
