@@ -1,26 +1,26 @@
 To use ParaTreeT, you need to make three classes.
 First, you need to make a Data class, which represents all that you want to store at the tree-node level, and has four functions:
-constructor with the particles assigned to that leaf
-empty constructor for non-leaves
-Operator += overload for non-leaves
-Pup function which is just void pup(PUP::er& p) {p | X;} where X is all member variables in your class that you want to be copied over across processors.
+* constructor with the particles assigned to that leaf
+* empty constructor for non-leaves
+* Operator += overload for non-leaves
+* Pup function which is just void pup(PUP::er& p) {p | X;} where X is all member variables in your class that you want to be copied over across processors.
 
 Secondly, you need to make a Visitor class which has three functions:
-open() which returns  boolean about whether to open that source node and process its children
-node() which the library will call if your open() function returns false
-leaf() which the library will call when the source node is a leaf.
+* open() which returns  boolean about whether to open that source node and process its children
+* node() which the library will call if your open() function returns false
+* leaf() which the library will call when the source node is a leaf.
 
 Within these functions, or within a Per-Leaf function, you can apply particles’ acceleration or gas-work or potential with these functions, where the index is the particle’s index within the leaf. If you want to completely replace a Particle, you can use the last function. 
-  void applyAcceleration(int index, Vector3D<Real> accel);
-  void applyGasWork(int index, Real work);
-  void applyPotential(int index, Real pot);
-  void changeParticle(int index, const Particle& part);
+*  void applyAcceleration(int index, Vector3D<Real> accel);
+*  void applyGasWork(int index, Real work);
+*  void applyPotential(int index, Real pot);
+*  void changeParticle(int index, const Particle& part);
 
 Thirdly, you need to make a Main class that overrides the interface it inherits from public Main<YourData>. In that class’s main function you need to edit the “conf” object which is of type “paratreet::Configuration.” In that main function you can also create any helper chares you might need.
 In your traversal function you will start a traversal with a start function. Charm entry methods with template parameters need to be explicitly declared in your charm interface file. Remember this for later.
 
 You need to make a charm interface file that will look something like this:
-
+`
 mainmodule Main {
     extern module paratreet;
 
@@ -30,7 +30,7 @@ mainmodule Main {
 
     extern entry void Partition<YourData> startDown<GravityVisitor> (GravityVisitor v); 
 }
-
+`
 
 In your Main class you will be using proxy_packs which will just be a group of “proxies” by which you can interact with all elements of a chare array (eg Partition via proxy_pack.partition)
 
