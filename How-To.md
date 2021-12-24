@@ -31,7 +31,7 @@ mainmodule Main {
 
     extern entry void Partition<YourData> startDown<GravityVisitor> (GravityVisitor v); 
 }
-
+```
 
 In your Main class you will be using proxy_packs which will just be a group of “proxies” by which you can interact with all elements of a chare array (eg Partition via proxy_pack.partition)
 
@@ -40,8 +40,9 @@ proxy_pack.driver.loadCache(CkCallbackResumeThread());
 which tells the Driver to load the Cache Manager with a starter pack of data, decided by “Configuration.cache_share_depth”
 In your traversal function you can start a traversal with 
 
-
+```
 proxy_pack.partition.template startDown<GravityVisitor>(GravityVisitor(Vector3D<Real>(0, 0, 0), theta));
+```
 
 which starts a top-down traversal using the Visitor class GravityVisitor which is initialized with those parameters. You can also do Up-And-Down traversals this way. (startUpAndDown). Dual-tree traversals don’t require Partitions at all and should use “proxy_pack.subtree.template startDual<GravityVisitor>(GravityVisitor());
 
@@ -60,8 +61,9 @@ proxy_pack.cache.resetCachedParticles(proxy_pack.partition);
 After you call any function that will be executed in parallel (eg. start a traversal) to be completely finished, you must call CkWaitQD(), which will wait until there are no more outstanding communications. 
 If you want to edit leaves’ Data outside of a traversal, you should call the Per Leaf function. 
 
-      proxy_pack.partition.callPerLeafFn(
-        PARATREET_PER_LEAF_FN(CollisionResolveFn, CentroidData),
-        CkCallbackResumeThread()
-      );  
-
+```
+proxy_pack.partition.callPerLeafFn(
+  PARATREET_PER_LEAF_FN(CollisionResolveFn, CentroidData),
+  CkCallbackResumeThread()
+);  
+```
