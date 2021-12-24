@@ -4,6 +4,8 @@
 
 ### Users
 
+[How-To] https://github.com/paratreet/paratreet/wiki/How-To)
+
 ### Developers
 
 [Workflow Outline](https://github.com/paratreet/paratreet/wiki/Outline)
