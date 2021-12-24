@@ -20,8 +20,8 @@ Thirdly, you need to make a Main class that overrides the interface it inherits 
 In your traversal function you will start a traversal with a start function. Charm entry methods with template parameters need to be explicitly declared in your charm interface file. Remember this for later.
 
 You need to make a charm interface file that will look something like this:
-``
 
+```
 mainmodule Main {
     extern module paratreet;
 
@@ -31,7 +31,7 @@ mainmodule Main {
 
     extern entry void Partition<YourData> startDown<GravityVisitor> (GravityVisitor v); 
 }
-``
+
 
 In your Main class you will be using proxy_packs which will just be a group of “proxies” by which you can interact with all elements of a chare array (eg Partition via proxy_pack.partition)
 
@@ -59,6 +59,7 @@ proxy_pack.cache.resetCachedParticles(proxy_pack.partition);
 
 After you call any function that will be executed in parallel (eg. start a traversal) to be completely finished, you must call CkWaitQD(), which will wait until there are no more outstanding communications. 
 If you want to edit leaves’ Data outside of a traversal, you should call the Per Leaf function. 
+``
       proxy_pack.partition.callPerLeafFn(
         PARATREET_PER_LEAF_FN(CollisionResolveFn, CentroidData),
         CkCallbackResumeThread()
