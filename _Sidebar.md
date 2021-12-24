@@ -4,7 +4,7 @@
 
 ### Users
 
-[How-To]https://github.com/paratreet/paratreet/wiki/How-To)
+[How-To](https://github.com/paratreet/paratreet/wiki/How-To)
 
 ### Developers
 
