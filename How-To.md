@@ -44,7 +44,7 @@ In your traversal function you can start a traversal with
 proxy_pack.partition.template startDown<GravityVisitor>(GravityVisitor(Vector3D<Real>(0, 0, 0), theta));
 ```
 
-which starts a top-down traversal using the Visitor class GravityVisitor which is initialized with those parameters. You can also do Up-And-Down traversals this way. (startUpAndDown). Dual-tree traversals don’t require Partitions at all and should use “proxy_pack.subtree.template startDual<GravityVisitor>(GravityVisitor());
+which starts a top-down traversal using the Visitor class GravityVisitor which is initialized with those parameters. You can also do Up-And-Down traversals this way. (startUpAndDown). Dual-tree traversals don’t require Partitions at all and should use `proxy_pack.subtree.template startDual<GravityVisitor>(GravityVisitor());`
 
 The post-iteration function allows you to explore something post-traversal, like printing out all the particles’ accelerations or making a Tipsy file like so:
 paratreet::outputParticleAccelerations(universe, proxy_pack.partition);
