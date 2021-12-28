@@ -5,5 +5,5 @@ ParaTreeT has also implemented search algorithms such as two-point correlation f
 
 ParaTreeT has a how-to manual here: [ParaTreeT How-To](https://github.com/paratreet/paratreet/wiki/How-To)
 
-Charm++ has a very helpful manual here: [Charm++ Manual](https://charm.readthedocs.io/en/latest/charm++/manual.html)
+Charm++ has a manual here: [Charm++ Manual](https://charm.readthedocs.io/en/latest/charm++/manual.html)
 
