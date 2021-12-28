@@ -1,6 +1,5 @@
 ## Known areas of performance improvement
 * Apply loop transposition and pausing to up and down traversals
-* Use an atomic bitset<64> instead of bool for "requested" to reduce the number of Resumer wakeups
 * Switch to a process-level or cpu-level splitting process for KD Decomposition.
 * Inline getChild and exchangeChild() using CRTP or something else
 * Use polymorphism to get rid of children array for leaf nodes for space reasons
