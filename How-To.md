@@ -1,11 +1,11 @@
 To use ParaTreeT, you need to make three classes.
-First, you need to make a Data class, which represents all that you want to store at the tree-node level, and has four functions:
+First, you need to make a Data class, which represents all that you want to store at the tree-node level. The Data class needs four functions listed below. There are example implementations in "examples/CentroidData.h" and "searchAlgos/SearchData.h".
 * constructor with the particles assigned to that leaf
 * empty constructor for non-leaves
 * Operator += overload for non-leaves
 * Pup function which is just `void pup(PUP::er& p) {p | X;}` where X is all member variables in your class that you want to be copied over across processors.
 
-Secondly, you need to make a Visitor class which has three functions:
+Secondly, you need to make a Visitor class which has three functions listed below. There are example implementations in "examples/PressureVisitor.h" and "examples/DensityVisitor.h".
 * open() which returns  boolean about whether to open that source node and process its children
 * node() which the library will call if your open() function returns false
 * leaf() which the library will call when the source node is a leaf.
