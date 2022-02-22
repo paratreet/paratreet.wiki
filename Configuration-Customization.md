@@ -55,3 +55,5 @@ struct FieldConverter<DecompType> {
     }
 };
 ```
+
+One can query how a user sets a field's value using the `origin_of` method of their configurations. This will return "unknown" when the field's value is not specified via a param-file or the command-line.
