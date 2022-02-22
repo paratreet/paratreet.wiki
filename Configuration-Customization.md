@@ -1,25 +1,28 @@
 One may specify custom configuration types while implementing Paratreet main classes. The following example shows everything necessary for registering a custom configuration type,
+```cpp
+struct GravityMain : public paratreet::Main<GravityData, GravityConfiguration> {
+    ...
+};
 
-    struct GravityMain : public paratreet::Main<GravityData, GravityConfiguration> {
-         ...
-    };
+struct GravityConfiguration: public paratreet::Configuration {
+    double gravitationalConstant = 6.67408E-11;
+    
+    GravityConfiguration(void) {
+        // this field can be in the param-file, like: "dGravitationalConstant = 6.67408E-11"
+        // or, it can be passed via the command-line, like: -gconst 6.67408E-11
+        this->register_field("dGravitationalConstant", "gconst", false, gravitationalConstant);
+    }
 
-    struct GravityConfiguration: public paratreet::Configuration {
-         double gravitationalConstant = 6.67408E-11;
-         
-         GravityConfiguration(void) {
-              this->register_field("dGravitationalConstant", false, gravitationalConstant);
-         }
+    GravityConfiguration(CkMigrateMessage* m) : paratreet::Configuration(m) {}
 
-         GravityConfiguration(CkMigrateMessage* m) : paratreet::Configuration(m) {}
+    virtual void pup(PUP::er &p) override {
+        paratreet::Configuration::pup(p);
+        p | gravitationalConstant;
+    }
 
-         virtual void pup(PUP::er &p) override {
-              paratreet::Configuration::pup(p);
-              p | gravitationalConstant;
-         }
-
-         PUPable_decl_inside(GravityConfiguration);
-    };
+    PUPable_decl_inside(GravityConfiguration);
+};
+```
 
 This example allows reading an _optional_, double-typed field from `*.param` files, called `dGravitationalConstant`. It accomplishes this by:
 * Registering user-defined fields.
@@ -29,7 +32,9 @@ This example allows reading an _optional_, double-typed field from `*.param` fil
 Accessing members of a custom configuration type can be achieved via:
 `paratreet::getConfiguration<GravityConfiguration>().gravitationalConstant`
 
-The `register_field` call works as follows: `register_field(<fieldName>, <required>, <field>);`
+The `register_field` call works as follows: `register_field(<fieldName>, <command-line argument>, <required>, <field>);`
+
+One can pass a value of `nullptr` for the command-line argument if they do not wish to accept the field via the command-line.
 
 Note, an error will be thrown when the field's value is not specified if `required` is true.
 
@@ -41,5 +46,12 @@ The prefixes of field names indicate their type:
 | i \| n   | int         |
 | ach \| s | std::string |
 
-If one needs fields of a custom data-type, they need to write a value acceptor method. We defer to `Configuration.h` for examples, specifically:
-`inline void Field<...>::accept(const Value& value)`
+We support custom data types for fields through specializations of the `FieldConverter` trait. We defer to `Configuration.h` for examples like:
+```cpp
+template<>
+struct FieldConverter<DecompType> {
+    DecompType operator()(const char* val) const {
+        ...
+    }
+};
+```
