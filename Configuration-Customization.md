@@ -57,3 +57,5 @@ struct FieldConverter<DecompType> {
 ```
 
 One can query how a user sets a field's value using the `origin_of` method of their configurations. This will return "unknown" when the field's value is not specified via a param-file or the command-line.
+
+One can change which argument is used to load a configuration file by passing a different string to the constructor of `Configuration`, by default it is `-x`.
